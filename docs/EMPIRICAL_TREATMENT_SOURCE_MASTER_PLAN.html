@@ -1,0 +1,473 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClinicalRx Empirical Treatment Source Master Plan</title>
+<style>
+:root { color-scheme: light; --ink:#17202a; --muted:#5f6c7b; --line:#d9e2ec; --soft:#f5f7fa; --brand:#1565c0; --accent:#0f766e; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+main { max-width: 1120px; margin: 0 auto; padding: 42px 28px 72px; }
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 18px; color: #102a43; }
+h2 { font-size: 24px; margin: 34px 0 12px; padding-top: 14px; border-top: 1px solid var(--line); color: #12355b; }
+h3 { font-size: 19px; margin: 26px 0 10px; color: #17324d; }
+p { margin: 10px 0 14px; }
+ul, ol { margin: 10px 0 18px 24px; padding: 0; }
+li { margin: 6px 0; }
+code { font-family: "Cascadia Code", Consolas, monospace; background: #eef4fb; color: #0b4f71; border-radius: 4px; padding: 1px 5px; font-size: 0.94em; }
+pre { overflow-x: auto; background: #102a43; color: #e6f1ff; padding: 16px; border-radius: 8px; border: 1px solid #0b1f33; }
+pre code { background: transparent; color: inherit; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+th { background: #eaf4ff; color: #102a43; text-align: left; }
+th, td { border: 1px solid var(--line); padding: 10px 12px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--soft); }
+strong { color: #0f3d66; }
+@media print { main { max-width: none; padding: 20px; } h2 { break-after: avoid; } table, pre { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>ClinicalRx Empirical Treatment Source Master Plan</h1>
+<p>
+Last verified against official source pages: 2026-05-23. 
+</p>
+<h2>Purpose</h2>
+<p>
+This document merges the current guideline source collection plan with the expanded empirical-treatment coverage needed for ClinicalRx. 
+</p>
+<p>
+Scope here is empirical antimicrobial treatment, not surgical prophylaxis. Surgical and non-surgical prophylaxis remain separate modules. This plan answers: what source families and local policies are needed so the system can recommend an empirical line safely while cultures are pending. 
+</p>
+<p>
+Core rule principle: 
+</p>
+<pre><code>
+diagnosis
++ infection site/source
++ severity
++ care setting
++ patient risk factors
++ allergy
++ renal/hepatic function
++ pregnancy/lactation
++ age/weight
++ recent antibiotics/colonization
++ culture status
++ local resistance/formulary
+= empirical recommendation + dose + route + duration/review point + safety flags
+</code></pre>
+<p>
+No rule should become Active because an international guideline says &quot;use antibiotic X&quot; alone. It must pass through local formulary, antibiogram, safety, dose, and human-review gates. 
+</p>
+<h2>Hierarchy When Sources Conflict</h2>
+<ol>
+<li>Local hospital antibiogram, formulary, restriction policy, microbiology reporting policy.</li>
+<li>Egyptian national or EDA guidance when available and relevant.</li>
+<li>Specialty society guideline directly matching the infection syndrome.</li>
+<li>WHO sources for global stewardship, AWaRe classification, and broad public-health framing.</li>
+<li>NICE or other national guidelines as comparators or workflow references.</li>
+<li>Licensed drug information sources for dosing, renal/hepatic adjustment, contraindications, DDI, pregnancy/lactation, monitoring.</li>
+</ol>
+<p>
+Important: empirical hospital treatment cannot safely depend on global guidelines alone if the local antibiogram or formulary differs. 
+</p>
+<h2>Minimum Local Sources Required</h2>
+<p>
+These are mandatory before broad empirical activation: 
+</p>
+<table>
+<thead><tr><th>Local source</th><th>Why it is required</th></tr></thead><tbody>
+<tr><td>Hospital antibiogram</td><td>Converts guideline options into locally appropriate choices.</td></tr>
+<tr><td>Unit-specific antibiogram if available</td><td>ICU, neonatal, pediatric, surgical ward, oncology may differ from hospital-wide rates.</td></tr>
+<tr><td>Formulary</td><td>Prevents recommending unavailable drugs.</td></tr>
+<tr><td>Restricted antimicrobial list</td><td>Flags carbapenems, linezolid, daptomycin, ceftazidime-avibactam, colistin, etc.</td></tr>
+<tr><td>Preauthorization criteria</td><td>Defines who can approve restricted drugs.</td></tr>
+<tr><td>Microbiology/culture policy</td><td>Determines cultures before antibiotics and how results are reported.</td></tr>
+<tr><td>Cascade/selective reporting policy</td><td>Explains why some susceptibilities are hidden or shown.</td></tr>
+<tr><td>Renal dosing table</td><td>Required for dosing and redosing safety.</td></tr>
+<tr><td>Hepatic dosing table</td><td>Required for hepatic impairment flags.</td></tr>
+<tr><td>Allergy pathway</td><td>Especially beta-lactam allergy and cross-reactivity.</td></tr>
+<tr><td>DDI reference</td><td>Required before recommending combinations or checking current meds.</td></tr>
+<tr><td>IV-to-PO switch criteria</td><td>Required for stewardship and discharge planning.</td></tr>
+<tr><td>De-escalation policy</td><td>Required after culture results.</td></tr>
+<tr><td>Duration/review policy</td><td>Required to prevent unnecessarily long empirical courses.</td></tr>
+</tbody></table>
+<h2>Empirical Coverage Map</h2>
+<p>
+The current plan already covers pneumonia, AMR/MDRO, SSTI/DFI, TB, CNS, UTI, and intra-abdominal sources partially. The missing improvement is the implementation order: several high-risk empirical syndromes must move earlier. 
+</p>
+<table>
+<thead><tr><th>Infection area</th><th>Coverage status in old plan</th><th>Decision in merged plan</th></tr></thead><tbody>
+<tr><td>Sepsis / septic shock</td><td>Present, but not early enough</td><td>Move to first clinical empirical phase.</td></tr>
+<tr><td>Febrile neutropenia</td><td>Under-emphasized</td><td>Add as first-tier emergency empirical module.</td></tr>
+<tr><td>Meningitis / CNS</td><td>Present later</td><td>Move earlier because empiric delay is high risk.</td></tr>
+<tr><td>CAP/HAP/VAP/AECOPD/empyema</td><td>Strong</td><td>Keep early; respiratory remains core.</td></tr>
+<tr><td>UTI / pyelonephritis / urosepsis / CAUTI</td><td>Present as future</td><td>Move earlier after respiratory and emergency modules.</td></tr>
+<tr><td>Intra-abdominal / biliary</td><td>Present but incomplete</td><td>Split diagnostic/microbiology source from treatment source.</td></tr>
+<tr><td>CDI</td><td>Missing from empirical treatment phases</td><td>Add GI infection module.</td></tr>
+<tr><td>SSTI / DFI / necrotizing infection</td><td>Present</td><td>Keep early; include necrotizing infection and bite/trauma branches.</td></tr>
+<tr><td>Bloodstream / catheter-related infection</td><td>Missing as independent module</td><td>Add dedicated BSI/CRBSI phase.</td></tr>
+<tr><td>Endocarditis</td><td>Missing as independent module</td><td>Add source registry now; implement after BSI.</td></tr>
+<tr><td>Bone/joint infections</td><td>Partial under DFI</td><td>Add osteomyelitis, septic arthritis, prosthetic joint infection.</td></tr>
+<tr><td>STI/PID</td><td>Missing</td><td>Add lower-priority empirical module for ED/outpatient use.</td></tr>
+<tr><td>AMR/MDRO</td><td>Strong</td><td>Keep as overlay, not isolated disease module only.</td></tr>
+</tbody></table>
+<h2>Phase 0: Source Registry, Licensing, and Local Data</h2>
+<p>
+Goal: build a source registry before adding more rules. 
+</p>
+<p>
+Needed: 
+</p>
+<ul>
+<li>Add source metadata fields: sourceId, title, organization, version/year, URL, file path, checksum, scope, patient population, sections to extract, source type, license status, AI extraction permission, last verified date, review owner, status.</li>
+<li>Classify each source as TreatmentRule, DoseTable, SafetyRule, StewardshipMetadata, Governance, DiagnosticWorkflow, or MicrobiologyWorkflow.</li>
+<li>Add local antibiogram, formulary, restricted list, preauthorization policy, renal dosing, hepatic dosing, allergy pathway, DDI source.</li>
+<li>Mark sources that cannot be used for AI extraction unless permission is confirmed.</li>
+</ul>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>Every protocol source has owner, version, license status, and review status.</li>
+<li>No guideline is imported directly into Active rules.</li>
+<li>Local antibiogram and formulary are represented as first-class sources.</li>
+</ul>
+<h2>Phase 1: Empirical Rule Data Structure</h2>
+<p>
+Goal: create a stable structure that can support all empirical lines. 
+</p>
+<p>
+Each empirical protocol rule needs: 
+</p>
+<pre><code>
+diagnosis_code
+infection_site_or_source
+care_setting: outpatient | ward | ICU | ED | oncology | neonatal | pediatric
+severity_score_or_category
+source_control_required: yes/no/unknown
+risk_factors
+mdro_risk_factors
+recent_antibiotics
+recent_culture_or_colonization
+allergy_profile
+renal_function_rules
+hepatic_function_rules
+pregnancy_lactation_rules
+age_weight_population
+culture_status: not_collected | collected_pending | preliminary | final
+local_resistance_thresholds
+formulary_status
+recommended_regimens
+alternative_regimens
+avoid_or_review_required_regimens
+duration
+review_timepoint
+de_escalation_trigger
+iv_to_po_trigger
+source_references
+human_review_status
+test_cases
+</code></pre>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>The engine can explain why a regimen was selected.</li>
+<li>The engine can reject or downgrade a recommendation because of allergy, renal function, local resistance, non-formulary status, or missing cultures.</li>
+<li>The UI can show one selected protocol source without mixing multiple protocols.</li>
+</ul>
+<h2>Phase 2: Emergency Empirical Treatment</h2>
+<p>
+Goal: cover high-risk cases where delay or wrong initial spectrum is dangerous. 
+</p>
+<p>
+Modules: 
+</p>
+<table>
+<thead><tr><th>Module</th><th>Primary sources to register</th><th>What to extract</th></tr></thead><tbody>
+<tr><td>Sepsis / septic shock</td><td>Surviving Sepsis Campaign 2026; local sepsis bundle; local antibiogram</td><td>timing, culture-before-antibiotic logic, septic shock pathway, source control, MRSA/MDR risk, reassessment/de-escalation.</td></tr>
+<tr><td>Febrile neutropenia</td><td>IDSA neutropenic fever guideline; ASCO/IDSA outpatient fever/neutropenia update; local oncology policy</td><td>high-risk vs low-risk, time-to-antibiotic, antipseudomonal coverage, vancomycin triggers, outpatient eligibility, persistent fever logic.</td></tr>
+<tr><td>Bacterial meningitis</td><td>WHO meningitis 2025; local microbiology policy; local formulary</td><td>age/risk-based empiric regimen, Listeria risk, dexamethasone workflow, culture/LP timing, ICU/referral flags.</td></tr>
+</tbody></table>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>At least 5 test cases for each module.</li>
+<li>Hard stop if emergency module has missing age, renal function, allergy, or culture status where required.</li>
+<li>Output includes review timepoint and culture/de-escalation instruction.</li>
+</ul>
+<h2>Phase 3: Respiratory Empirical Treatment</h2>
+<p>
+Goal: complete the strongest existing area and connect it to local resistance. 
+</p>
+<p>
+Modules: 
+</p>
+<table>
+<thead><tr><th>Module</th><th>Primary sources to register</th><th>What to extract</th></tr></thead><tbody>
+<tr><td>CAP</td><td>ATS/IDSA CAP 2019; NICE pneumonia guidance as comparator; local antibiogram</td><td>outpatient/inpatient/ICU, MRSA/Pseudomonas risk, severity, comorbidities, cultures, duration.</td></tr>
+<tr><td>HAP/VAP</td><td>ATS/IDSA HAP/VAP 2016; local ICU antibiogram</td><td>MRSA risk, dual antipseudomonal criteria, late-onset/ventilator risk, de-escalation.</td></tr>
+<tr><td>AECOPD</td><td>GOLD 2026; local formulary</td><td>when antibiotics are indicated, route, duration, differential diagnosis flags.</td></tr>
+<tr><td>Empyema / pleural infection</td><td>BTS Pleural Disease 2023; local thoracic/surgical pathway</td><td>drainage/source control flags, anaerobic coverage, culture workflow.</td></tr>
+</tbody></table>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>CAP/HAP/VAP never mix guideline outputs in a single evaluation.</li>
+<li>ICU respiratory recommendations use ICU antibiogram if available.</li>
+<li>AECOPD does not recommend antibiotics unless criteria are met.</li>
+</ul>
+<h2>Phase 4: UTI, Pyelonephritis, Urosepsis, and CAUTI</h2>
+<p>
+Goal: move UTI from &quot;future&quot; into early empirical coverage because it is common and high-volume. 
+</p>
+<p>
+Modules: 
+</p>
+<table>
+<thead><tr><th>Module</th><th>Primary sources to register</th><th>What to extract</th></tr></thead><tbody>
+<tr><td>Complicated UTI / systemic UTI</td><td>IDSA cUTI 2025; EAU Urological Infections 2025</td><td>classification, empiric selection, IV-to-PO timing, duration, sepsis branch.</td></tr>
+<tr><td>Uncomplicated cystitis</td><td>EAU 2025; NICE lower UTI as comparator; local resistance</td><td>outpatient first-line options, pregnancy branch, avoid unnecessary broad-spectrum therapy.</td></tr>
+<tr><td>Pyelonephritis</td><td>IDSA cUTI 2025; EAU 2025</td><td>oral vs IV, admission criteria, bacteremia risk, duration.</td></tr>
+<tr><td>CAUTI</td><td>NICE CAUTI; EAU 2025; local catheter policy</td><td>catheter change/removal, culture collection, empiric therapy, duration.</td></tr>
+</tbody></table>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>System distinguishes cystitis from systemic/complicated UTI.</li>
+<li>Urosepsis is routed through sepsis safety logic.</li>
+<li>Local E. coli resistance thresholds influence first-line choice.</li>
+</ul>
+<h2>Phase 5: Intra-Abdominal, Biliary, and CDI</h2>
+<p>
+Goal: cover common source-control infections without pretending incomplete sources are enough. 
+</p>
+<p>
+Modules: 
+</p>
+<table>
+<thead><tr><th>Module</th><th>Primary sources to register</th><th>What to extract</th></tr></thead><tbody>
+<tr><td>Complicated intra-abdominal infection</td><td>IDSA cIAI 2024 Part 1 for diagnostic/microbiology only; older SIS/IDSA or local surgical/ID policy for treatment if approved; WSES or local source if selected</td><td>community vs healthcare-associated, severity, source control, culture rules, Enterococcus/MRSA/Candida risk.</td></tr>
+<tr><td>Cholangitis/cholecystitis</td><td>Tokyo Guidelines 2018; local surgery/GI policy</td><td>severity grading, biliary drainage/source control, empiric therapy, duration after source control.</td></tr>
+<tr><td>Clostridioides difficile infection</td><td>SHEA/IDSA 2021 focused update; local infection-control policy</td><td>initial vs recurrent CDI, severity, fulminant branch, isolation/stewardship flags.</td></tr>
+</tbody></table>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>cIAI treatment rules are not built from IDSA 2024 Part 1 alone because it is not a full antimicrobial treatment update.</li>
+<li>Every intra-abdominal recommendation shows source-control status.</li>
+<li>CDI rules distinguish treatment from colonization/testing stewardship.</li>
+</ul>
+<h2>Phase 6: SSTI, Diabetic Foot, Bone and Joint</h2>
+<p>
+Goal: cover common pharmacy consult scenarios and severe soft-tissue emergencies. 
+</p>
+<p>
+Modules: 
+</p>
+<table>
+<thead><tr><th>Module</th><th>Primary sources to register</th><th>What to extract</th></tr></thead><tbody>
+<tr><td>Cellulitis / abscess / necrotizing infection</td><td>IDSA SSTI 2014; EDA SSTI if available; local MRSA data</td><td>purulent vs non-purulent, severity, MRSA risk, necrotizing red flags, I&amp;D/source control.</td></tr>
+<tr><td>Diabetic foot infection</td><td>IWGDF/IDSA 2023; local diabetes/vascular/surgery pathway</td><td>mild/moderate/severe, osteomyelitis suspicion, culture collection, pseudomonas risk, duration.</td></tr>
+<tr><td>Osteomyelitis / septic arthritis / prosthetic joint infection</td><td>IDSA and local orthopedic/ID pathways</td><td>need for surgery, culture before antibiotics when stable, empiric choices by source and hardware.</td></tr>
+</tbody></table>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>Abscess does not become antibiotic-only when drainage is primary treatment.</li>
+<li>DFI severity is structured and testable.</li>
+<li>Bone/joint modules identify when expert ID/orthopedic review is mandatory.</li>
+</ul>
+<h2>Phase 7: Bloodstream, Catheter-Related Infection, and Endocarditis</h2>
+<p>
+Goal: add bloodstream-source logic that many infection modules depend on. 
+</p>
+<p>
+Modules: 
+</p>
+<table>
+<thead><tr><th>Module</th><th>Primary sources to register</th><th>What to extract</th></tr></thead><tbody>
+<tr><td>Bloodstream infection, unknown source</td><td>local microbiology policy; IDSA/ASM microbiology guide; local antibiogram</td><td>blood culture workflow, contamination vs true bacteremia, empirical coverage by severity.</td></tr>
+<tr><td>Catheter-related bloodstream infection</td><td>IDSA CRBSI guideline or local updated policy</td><td>catheter removal/salvage criteria, organism-specific pathways, empiric vancomycin/Gram-negative logic.</td></tr>
+<tr><td>Infective endocarditis</td><td>AHA/ESC/ID sources selected by local committee</td><td>when empirical therapy is appropriate, blood cultures before antibiotics, prosthetic valve/device risk, referral.</td></tr>
+</tbody></table>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>System can distinguish &quot;culture pending&quot; from &quot;final organism identified&quot;.</li>
+<li>Empiric endocarditis rules require blood cultures unless unstable/emergency exception is documented.</li>
+<li>Catheter-related infection includes line management advice, not antibiotic choice only.</li>
+</ul>
+<h2>Phase 8: STI, PID, and Selected Outpatient Empirical Modules</h2>
+<p>
+Goal: cover ED/outpatient syndromes after hospital high-risk modules are stable. 
+</p>
+<p>
+Modules: 
+</p>
+<table>
+<thead><tr><th>Module</th><th>Primary sources to register</th><th>What to extract</th></tr></thead><tbody>
+<tr><td>Gonorrhea/chlamydia/syphilis/PID</td><td>CDC STI Treatment Guidelines 2021; local public-health policy</td><td>pregnancy branch, partner management flags, test-of-cure/retesting, resistance notes.</td></tr>
+<tr><td>ENT infections</td><td>NICE/IDSA/local protocols</td><td>avoid antibiotics where not indicated, red flags, first-line narrow therapy.</td></tr>
+<tr><td>Bite wounds</td><td>IDSA SSTI plus local ED policy</td><td>animal/human bite coverage, tetanus/rabies workflow flags.</td></tr>
+</tbody></table>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>STI rules include public-health and follow-up actions where relevant.</li>
+<li>Outpatient modules prioritize &quot;no antibiotic indicated&quot; when guideline criteria are not met.</li>
+</ul>
+<h2>Phase 9: AMR/MDRO and Stewardship Overlay</h2>
+<p>
+Goal: make AMR guidance work across all infections, not as a separate standalone disease only. 
+</p>
+<p>
+Sources: 
+</p>
+<ul>
+<li>IDSA AMR Gram-negative guidance 2024.</li>
+<li>EDA MDRO guidance if available.</li>
+<li>WHO AWaRe classification.</li>
+<li>WHO bacterial priority pathogens list.</li>
+<li>CDC hospital stewardship core elements.</li>
+<li>Local restriction/preauthorization policy.</li>
+</ul>
+<p>
+What to implement: 
+</p>
+<ul>
+<li>ESBL, AmpC, CRE, DTR Pseudomonas, CRAB, Stenotrophomonas flags.</li>
+<li>Previous culture/colonization logic.</li>
+<li>Recent broad-spectrum antibiotic exposure logic.</li>
+<li>Reserve antibiotic warnings.</li>
+<li>Duplicate therapy warnings.</li>
+<li>De-escalation prompts when susceptibilities return.</li>
+<li>IV-to-PO switch prompts.</li>
+</ul>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>AMR rules can modify any empirical recommendation.</li>
+<li>Restricted drugs are never shown as routine first-line without the local approval flag.</li>
+<li>The output separates &quot;recommended&quot;, &quot;alternative&quot;, &quot;restricted/review required&quot;, and &quot;avoid&quot;.</li>
+</ul>
+<h2>Phase 10: Dose, Safety, and Culture-Directed Layer</h2>
+<p>
+Goal: connect empirical treatment to pharmacist-critical checks. 
+</p>
+<p>
+Sources: 
+</p>
+<ul>
+<li>Licensed drug database, e.g. Micromedex if the license permits internal use.</li>
+<li>Local renal dosing table.</li>
+<li>Local hepatic dosing table.</li>
+<li>Pregnancy/lactation source.</li>
+<li>DDI source.</li>
+<li>Allergy cross-reactivity source.</li>
+<li>IDSA/ASM microbiology laboratory guide.</li>
+</ul>
+<p>
+What to implement: 
+</p>
+<ul>
+<li>Weight/age-based dosing.</li>
+<li>Adult, pediatric, infant, neonate population handling.</li>
+<li>Renal and hepatic dose adjustment.</li>
+<li>Maximum dose limits.</li>
+<li>DDI checks against current medications.</li>
+<li>Pregnancy/lactation warnings.</li>
+<li>Allergy alternatives.</li>
+<li>Culture-directed narrowing.</li>
+<li>Stop/review dates and duration checks.</li>
+</ul>
+<p>
+Exit criteria: 
+</p>
+<ul>
+<li>Protocol chooses the drug; dose engine verifies/calculates the patient-specific dose.</li>
+<li>Original source dose is preserved in audit metadata even if UI shows calculated dose.</li>
+<li>Culture results can change recommendation from empirical to directed therapy.</li>
+</ul>
+<h2>Recommended Execution Order</h2>
+<ol>
+<li>Phase 0: Source registry, licensing, local antibiogram/formulary.</li>
+<li>Phase 1: Empirical rule structure.</li>
+<li>Phase 2: Sepsis, febrile neutropenia, meningitis.</li>
+<li>Phase 3: Respiratory empirical treatment.</li>
+<li>Phase 4: UTI/urosepsis/CAUTI.</li>
+<li>Phase 9: AMR/MDRO overlay, because it affects Phases 2-4 immediately.</li>
+<li>Phase 10: dose/safety/culture-directed layer.</li>
+<li>Phase 5: intra-abdominal, biliary, CDI.</li>
+<li>Phase 6: SSTI/DFI/bone-joint.</li>
+<li>Phase 7: BSI/CRBSI/endocarditis.</li>
+<li>Phase 8: STI/PID/outpatient modules.</li>
+</ol>
+<h2>Source Registry Starter List</h2>
+<table>
+<thead><tr><th>Source ID</th><th>Source</th><th>Role</th></tr></thead><tbody>
+<tr><td>SEPSIS-SSC-2026</td><td>Surviving Sepsis Campaign adult guidelines 2026</td><td>Emergency empirical workflow and stewardship.</td></tr>
+<tr><td>FN-IDSA-2010</td><td>IDSA neutropenic fever guideline</td><td>Inpatient febrile neutropenia base; marked archived, needs reviewer approval/local oncology confirmation.</td></tr>
+<tr><td>FN-ASCO-IDSA-2018</td><td>ASCO/IDSA outpatient fever and neutropenia update</td><td>Low-risk/outpatient branch.</td></tr>
+<tr><td>MENINGITIS-WHO-2025</td><td>WHO meningitis diagnosis, treatment and care</td><td>CNS emergency empirical pathway.</td></tr>
+<tr><td>CAP-ATS-IDSA-2019</td><td>ATS/IDSA CAP guideline</td><td>CAP treatment.</td></tr>
+<tr><td>HAPVAP-ATS-IDSA-2016</td><td>ATS/IDSA HAP/VAP guideline</td><td>HAP/VAP treatment.</td></tr>
+<tr><td>AECOPD-GOLD-2026</td><td>GOLD 2026 report</td><td>COPD exacerbation antibiotic indication.</td></tr>
+<tr><td>PLEURAL-BTS-2023</td><td>BTS pleural disease guideline</td><td>Empyema/pleural infection workflow.</td></tr>
+<tr><td>UTI-IDSA-CUTI-2025</td><td>IDSA complicated UTI guideline</td><td>cUTI/systemic UTI empirical treatment.</td></tr>
+<tr><td>UTI-EAU-2025</td><td>EAU urological infections guideline</td><td>UTI classification and treatment comparator.</td></tr>
+<tr><td>CIAI-IDSA-2024-P1</td><td>IDSA cIAI Part 1</td><td>Diagnostic/microbiology only, not full treatment rules.</td></tr>
+<tr><td>BILIARY-TG18</td><td>Tokyo Guidelines 2018</td><td>Cholangitis/cholecystitis antimicrobial/source-control pathway.</td></tr>
+<tr><td>CDI-SHEA-IDSA-2021</td><td>SHEA/IDSA CDI focused update</td><td>CDI treatment.</td></tr>
+<tr><td>SSTI-IDSA-2014</td><td>IDSA SSTI guideline</td><td>Cellulitis, abscess, necrotizing infection.</td></tr>
+<tr><td>DFI-IWGDF-IDSA-2023</td><td>IWGDF/IDSA diabetic foot infection guideline</td><td>DFI severity and treatment.</td></tr>
+<tr><td>AMR-IDSA-2024</td><td>IDSA AMR Gram-negative guidance</td><td>MDRO overlay.</td></tr>
+<tr><td>MICRO-IDSA-ASM-2024</td><td>IDSA/ASM microbiology lab guide</td><td>Culture and microbiology workflow.</td></tr>
+<tr><td>STI-CDC-2021</td><td>CDC STI Treatment Guidelines</td><td>STI/PID outpatient/ED module.</td></tr>
+<tr><td>WHO-AWARE</td><td>WHO AWaRe</td><td>Stewardship metadata.</td></tr>
+</tbody></table>
+<h2>Acceptance Checklist Before Activating Any Empirical Module</h2>
+<ul>
+<li>Source version and license status recorded.</li>
+<li>Local formulary mapping completed.</li>
+<li>Local antibiogram impact reviewed.</li>
+<li>Allergy alternatives reviewed.</li>
+<li>Renal/hepatic dose rules available.</li>
+<li>Age/weight population rules available.</li>
+<li>Culture collection and follow-up logic included.</li>
+<li>De-escalation and duration rules included.</li>
+<li>At least 5 clinical test cases written.</li>
+<li>Human reviewer approved the rule.</li>
+<li>Rule is tied to one selected protocol source and does not mix protocols.</li>
+</ul>
+<h2>Practical Phase 1 Build Target</h2>
+<p>
+For the next implementation step, do not try to import all diseases. Build the shared empirical framework first, then activate one narrow module. 
+</p>
+<p>
+Suggested first real module: 
+</p>
+<pre><code>
+Sepsis / septic shock empirical framework
+with source selection
+with local antibiogram placeholder
+with culture status
+with renal/allergy checks
+with de-escalation review point
+</code></pre>
+<p>
+Reason: the same structure will then support pneumonia, UTI/urosepsis, intra-abdominal infection, and febrile neutropenia without rebuilding the engine. 
+</p>
+</main>
+</body>
+</html>

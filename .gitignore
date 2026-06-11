@@ -1,0 +1,25 @@
+bin/
+obj/
+.vs/
+.vscode/
+node_modules/
+.expo/
+dist/
+web-build/
+.dotnet/
+.templateengine/
+.nuget-packages/
+*.user
+*.suo
+
+# Local logs and temp files
+*.log
+api_out.json
+pdf_extract.txt
+search_result.txt
+search_result_frontend.txt
+cd
+dist-preview/
+dist-temp/
+runtime-logs/
+

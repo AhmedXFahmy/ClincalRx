@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خطة تنفيذ مشروع ClinicalRx Logic</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 24px auto 56px;
+      background: #ffffff;
+      border: 1px solid #dde5f2;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(18, 38, 63, 0.08);
+    }
+
+    header {
+      padding: 34px 42px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0f766e, #155e75);
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.35;
+    }
+
+    header p {
+      margin: 0;
+      color: #d9fffb;
+      font-size: 16px;
+    }
+
+    main {
+      padding: 34px 42px 46px;
+    }
+
+    section {
+      margin: 0 0 34px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e7edf6;
+    }
+
+    section:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: #0f3f46;
+      font-size: 22px;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      color: #155e75;
+      font-size: 18px;
+    }
+
+    h4 {
+      margin: 16px 0 8px;
+      color: #334155;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul,
+    ol {
+      margin: 8px 0 14px;
+      padding-right: 24px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      overflow: hidden;
+      border: 1px solid #dbe4f0;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border: 1px solid #dbe4f0;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef6f7;
+      color: #0f3f46;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    tr:nth-child(even) td {
+      background: #fbfdff;
+    }
+
+    code,
+    pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    code {
+      direction: ltr;
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #edf2f7;
+      color: #1e293b;
+      font-size: 0.92em;
+    }
+
+    pre {
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+      background: #102033;
+      color: #e6edf6;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.65;
+      font-size: 13px;
+      margin: 14px 0 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 14px 0 20px;
+    }
+
+    .card {
+      border: 1px solid #dbe4f0;
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+
+    .card h3,
+    .card h4 {
+      margin-top: 0;
+    }
+
+    .note {
+      border-right: 5px solid #0f766e;
+      background: #ecfdf5;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0 18px;
+      color: #064e3b;
+    }
+
+    .warning {
+      border-right-color: #d97706;
+      background: #fffbeb;
+      color: #7c2d12;
+    }
+
+    .danger {
+      border-right-color: #dc2626;
+      background: #fef2f2;
+      color: #7f1d1d;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      margin: 2px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #075985;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .phase {
+      border: 1px solid #dbe4f0;
+      border-right: 5px solid #155e75;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 14px 0;
+      background: #ffffff;
+    }
+
+    .phase h3 {
+      margin-top: 0;
+    }
+
+    .meta {
+      margin-top: 16px;
+      color: #e6fffb;
+      font-size: 13px;
+    }
+
+    .toc {
+      columns: 2;
+      column-gap: 28px;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .toc a {
+      display: block;
+      color: #155e75;
+      text-decoration: none;
+      margin: 4px 0;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+      }
+
+      header,
+      main {
+        padding: 24px 18px;
+      }
+
+      header h1 {
+        font-size: 24px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        columns: 1;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      header {
+        background: #155e75 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      section,
+      .phase,
+      .card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>خطة تنفيذ مشروع ClinicalRx Logic</h1>
+      <p>منصة محلية للصيدلي الإكلينيكي لاختيار العلاج أو المضاد الحيوي المناسب بناء على التشخيص وبيانات المريض والبروتوكولات المعتمدة التي تم إدخالها مسبقا.</p>
+      <div class="meta">الإصدار: 2.0 | النطاق: Web أولا مع قابلية التشغيل على الموبايل لاحقا | التشغيل: On-Premise مع دعم Offline-first اختياري | AI Rule Import اختياري</div>
+    </header>
+
+    <main>
+      <section id="summary">
+        <h2>1. ملخص المشروع</h2>
+        <p>
+          المشروع عبارة عن نظام دعم قرار سريري للصيدلي الإكلينيكي. المستخدم يختار التشخيص الطبي من قائمة ذكية، ثم يدخل بيانات المريض المهمة، وبعدها يقترح النظام العلاج أو المضاد الحيوي المناسب بناء على بروتوكولات أو guidelines تم إدخالها في النظام وتحويلها إلى قواعد قابلة للتشغيل والاختبار.
+        </p>
+        <div class="note">
+          الفكرة الأساسية: البروتوكولات هي مصدر القرار، والـ Rule Engine يحولها إلى توصية علاجية قابلة للشرح والمراجعة.
+        </div>
+        <div class="note warning">
+          يمكن إنشاء البروتوكول كاملا من داخل التطبيق، ثم استخدام مساعد ذكاء اصطناعي لتحويله إلى Draft Rule Engine. القواعد الناتجة لا تصبح فعالة إلا بعد مراجعة واعتماد واختبارات.
+        </div>
+        <pre>اختيار التشخيص
+-> إدخال بيانات المريض
+-> تشغيل Rule Engine
+-> اختيار العلاج المناسب
+-> تعديل الجرعة عند الحاجة
+-> فحص التحذيرات
+-> عرض النتيجة ومصدر البروتوكول</pre>
+      </section>
+
+      <section id="toc">
+        <h2>2. فهرس الخطة</h2>
+        <div class="toc">
+          <a href="#scope">النطاق الوظيفي</a>
+          <a href="#architecture">البنية العامة</a>
+          <a href="#tech">التقنيات المقترحة</a>
+          <a href="#catalog">قائمة التشخيصات الذكية</a>
+          <a href="#guidelines">إدارة البروتوكولات</a>
+          <a href="#rules">تحويل البروتوكولات إلى Rules</a>
+          <a href="#ai-workflow">AI Rule Engine Workflow</a>
+          <a href="#evaluation">تقييم المريض</a>
+          <a href="#dose">تعديل الجرعات</a>
+          <a href="#source">فتح البروتوكول من قاعدة البيانات</a>
+          <a href="#data">نموذج البيانات</a>
+          <a href="#api">واجهات API</a>
+          <a href="#ui">شاشات التطبيق</a>
+          <a href="#onprem">التشغيل المحلي</a>
+          <a href="#offline">دعم الأوفلاين</a>
+          <a href="#security">الصلاحيات والمراجعة</a>
+          <a href="#testing">الاختبارات</a>
+          <a href="#phases">مراحل التنفيذ</a>
+        </div>
+      </section>
+
+      <section id="scope">
+        <h2>3. النطاق الوظيفي</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>للمستخدم السريري</h3>
+            <ul>
+              <li>البحث عن تشخيص أو مرض من قائمة ذكية.</li>
+              <li>إدخال بيانات المريض المؤثرة على القرار.</li>
+              <li>الحصول على علاج أو مضاد حيوي مقترح.</li>
+              <li>رؤية الجرعة والمدة وطريقة الإعطاء.</li>
+              <li>رؤية التحذيرات والبدائل وسبب الاختيار.</li>
+              <li>فتح البروتوكول المستخدم من داخل قاعدة بيانات التطبيق.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>للمسؤول أو الصيدلي المراجع</h3>
+            <ul>
+              <li>إضافة تشخيصات جديدة وأسماء بديلة لها.</li>
+              <li>إضافة بروتوكولات جديدة أو تحديث بروتوكولات قديمة.</li>
+              <li>تحويل البروتوكول إلى قواعد علاجية.</li>
+              <li>إضافة جداول تعديل الجرعات.</li>
+              <li>استيراد Rule Engine بصيغة JSON ناتج من ChatGPT أو Codex.</li>
+              <li>استخدام AI داخل التطبيق لاحقا كخيار اختياري لتوليد Draft Rules.</li>
+              <li>اختبار القواعد قبل التفعيل.</li>
+              <li>اعتماد نسخة جديدة من البروتوكول.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>4. البنية العامة للنظام</h2>
+        <p>
+          النظام لا يحتاج إلى سيرفر خارجي. يتم تشغيل Backend وقاعدة البيانات داخل جهاز أو سيرفر محلي في المكان نفسه. التطبيق والويب يتصلان به عبر الشبكة الداخلية.
+        </p>
+        <pre>React Native + Expo Web/Mobile
+        |
+        | Local network HTTP/HTTPS
+        v
+On-Premise ASP.NET Core Backend
+        |
+        +-- Disease Catalog
+        +-- Guideline Management
+        +-- Protocol Builder
+        +-- AI Rule Import and Validation
+        +-- Rule Engine
+        +-- Dose Adjustment Engine
+        +-- Safety Pipeline
+        +-- Audit and Approval Workflow
+        |
+        v
+Local Database
+        |
+        +-- Diagnoses
+        +-- Protocols
+        +-- Rules
+        +-- Drugs
+        +-- Dose Tables
+        +-- Safety Rules
+        +-- Test Cases
+        +-- AI Review Reports
+        +-- Offline Sync Queue</pre>
+        <div class="note">
+          الـ Backend هنا ليس سيرفرا خارجيا. هو برنامج محلي يعمل داخل نفس المكان ويحفظ البروتوكولات والقواعد في قاعدة بيانات محلية.
+        </div>
+        <div class="note warning">
+          عند دعم الأوفلاين، يحتفظ تطبيق الموبايل بنسخة read-only من القواعد والبروتوكولات المفعلة فقط. أما إنشاء أو تعديل أو اعتماد البروتوكولات فيظل من خلال الـ Backend المحلي لضمان المراجعة والـ Audit.
+        </div>
+      </section>
+
+      <section id="tech">
+        <h2>5. التقنيات المقترحة</h2>
+        <table>
+          <tr>
+            <th>الجزء</th>
+            <th>التقنية</th>
+            <th>السبب</th>
+          </tr>
+          <tr>
+            <td>Frontend</td>
+            <td>React Native + Expo + TypeScript</td>
+            <td>يبدأ Web بسهولة، ويدعم Android و iOS لاحقا من نفس الأساس.</td>
+          </tr>
+          <tr>
+            <td>Backend</td>
+            <td>ASP.NET Core Web API</td>
+            <td>مناسب للـ Rule Engine، قوي، منظم، ويدعم Entity Framework.</td>
+          </tr>
+          <tr>
+            <td>Database</td>
+            <td>PostgreSQL أو SQL Server</td>
+            <td>تخزين البروتوكولات والقواعد والاختبارات وسجلات التعديل.</td>
+          </tr>
+          <tr>
+            <td>API Contract</td>
+            <td>OpenAPI / Swagger</td>
+            <td>توليد TypeScript Client وتقليل أخطاء الربط بين الواجهة والـ Backend.</td>
+          </tr>
+          <tr>
+            <td>AI Assistance</td>
+            <td>ChatGPT / Codex كأداة مساعدة</td>
+            <td>تحويل البروتوكولات إلى Draft Rules، وليس إصدار قرار طبي مباشر.</td>
+          </tr>
+          <tr>
+            <td>Offline Storage</td>
+            <td>SQLite داخل تطبيق الموبايل لاحقا</td>
+            <td>حفظ نسخة محلية من التشخيصات والبروتوكولات المفعلة والقواعد المعتمدة.</td>
+          </tr>
+          <tr>
+            <td>Rule Import</td>
+            <td>JSON أولا، ثم YAML أو Excel لاحقا</td>
+            <td>استيراد Rule Engine تم توليده أو مراجعته بواسطة AI خارج التطبيق.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="catalog">
+        <h2>6. قائمة التشخيصات الذكية</h2>
+        <p>
+          المستخدم لا يحتاج أن يعرف الاسم الكامل للمرض. يمكنه البحث بالاختصار أو الاسم البديل أو حتى خطأ إملائي بسيط.
+        </p>
+        <table>
+          <tr>
+            <th>بحث المستخدم</th>
+            <th>النتيجة المتوقعة</th>
+            <th>ملاحظات</th>
+          </tr>
+          <tr>
+            <td><code>CAP</code></td>
+            <td>Community-Acquired Pneumonia</td>
+            <td>اختصار معروف.</td>
+          </tr>
+          <tr>
+            <td><code>pnumonia</code></td>
+            <td>Pneumonia</td>
+            <td>دعم أخطاء إملائية.</td>
+          </tr>
+          <tr>
+            <td><code>COPD</code></td>
+            <td>COPD Exacerbation</td>
+            <td>يرتبط بتخصص Respiratory.</td>
+          </tr>
+          <tr>
+            <td><code>HF</code></td>
+            <td>Heart Failure</td>
+            <td>لاحقا في قسم Cardiology.</td>
+          </tr>
+        </table>
+        <h3>بيانات التشخيص</h3>
+        <ul>
+          <li>اسم التشخيص الكامل.</li>
+          <li>الاختصارات.</li>
+          <li>الأسماء البديلة.</li>
+          <li>ICD-10 عند توفره.</li>
+          <li>التخصص: Respiratory, Cardiology, Infectious Diseases.</li>
+          <li>هل يوجد بروتوكول فعال لهذا التشخيص.</li>
+        </ul>
+      </section>
+
+      <section id="guidelines">
+        <h2>7. إدارة البروتوكولات داخل التطبيق</h2>
+        <p>
+          سيتم إضافة البروتوكولات من داخل التطبيق نفسه. البروتوكول لا يتم حفظه كرابط خارجي فقط، بل يتم تخزين محتواه في قاعدة البيانات المحلية حتى يمكن فتحه لاحقا من داخل نتيجة التقييم.
+        </p>
+        <h3>طرق إضافة البروتوكول</h3>
+        <table>
+          <tr>
+            <th>الصيغة</th>
+            <th>الاستخدام</th>
+            <th>ملاحظات</th>
+          </tr>
+          <tr>
+            <td>PDF</td>
+            <td>رفع guideline رسمي كما هو.</td>
+            <td>يحفظ كمرفق، ويتم استخراج النص منه للمراجعة والتحويل إلى Rules.</td>
+          </tr>
+          <tr>
+            <td>HTML</td>
+            <td>إضافة بروتوكول منسق بأقسام وجداول.</td>
+            <td>ممتاز للعرض داخل التطبيق وأسهل في تقسيم الأقسام.</td>
+          </tr>
+          <tr>
+            <td>Text</td>
+            <td>إضافة نص البروتوكول مباشرة.</td>
+            <td>مناسب للبدء السريع أو البروتوكولات المحلية القصيرة.</td>
+          </tr>
+          <tr>
+            <td>Manual Sections</td>
+            <td>إدخال البروتوكول كأقسام منظمة.</td>
+            <td>أفضل خيار للمراجعة والتحويل إلى Rule Engine.</td>
+          </tr>
+          <tr>
+            <td>Rule Engine JSON</td>
+            <td>استيراد قواعد جاهزة تم توليدها بواسطة ChatGPT أو Codex.</td>
+            <td>تدخل كـ Draft Rules وتحتاج مراجعة واعتماد.</td>
+          </tr>
+        </table>
+        <h3>بيانات البروتوكول</h3>
+        <ul>
+          <li>اسم البروتوكول.</li>
+          <li>التشخيصات المرتبطة به.</li>
+          <li>المصدر أو الجهة: مثل IDSA, NICE, ESC, ACC/AHA أو بروتوكول محلي.</li>
+          <li>سنة الإصدار.</li>
+          <li>رقم النسخة المحلية.</li>
+          <li>النص الكامل أو الأقسام الكاملة للبروتوكول.</li>
+          <li>المرفقات إن وجدت.</li>
+          <li>حالة البروتوكول: Draft, UnderReview, Approved, Active, Archived.</li>
+        </ul>
+        <h3>Workflow</h3>
+        <pre>إضافة بروتوكول
+-> تقسيمه إلى Sections
+-> تحويله إلى Draft Rules
+-> استيراد أو توليد Rule Engine بمساعدة AI عند الحاجة
+-> مراجعة القواعد
+-> إضافة Test Cases
+-> اعتماد البروتوكول
+-> تفعيل النسخة الجديدة</pre>
+        <h3>Protocol Builder داخل التطبيق</h3>
+        <p>
+          يوفر التطبيق شاشة لبناء البروتوكول من الداخل بدون كتابة كود. المستخدم يستطيع إنشاء الأقسام والجداول والتوصيات يدويا، أو رفع ملف ثم مراجعة الأقسام المستخرجة.
+        </p>
+        <ul>
+          <li>إضافة قسم جديد داخل البروتوكول.</li>
+          <li>إضافة جدول جرعات أو جدول تعديل جرعات.</li>
+          <li>ربط القسم بتشخيص محدد.</li>
+          <li>ربط كل توصية بمصدرها داخل البروتوكول.</li>
+          <li>إرسال القسم أو البروتوكول إلى AI لاحقا لتوليد Draft Rules.</li>
+        </ul>
+      </section>
+
+      <section id="rules">
+        <h2>8. تحويل البروتوكول إلى Rule Engine</h2>
+        <p>
+          البروتوكول يتحول إلى قواعد واضحة. يمكن للـ AI أن يساعد في استخراج القواعد، لكن لا يتم تفعيلها إلا بعد مراجعة واعتماد.
+        </p>
+        <pre>IF diagnosis = CAP
+AND careSetting = outpatient
+AND hasComorbidities = false
+AND allergy does not contain penicillin
+THEN recommend Amoxicillin
+WITH dose = 1 g
+AND frequency = TID
+AND duration = 5 days
+SOURCE = CAP Protocol v1.2, Section Outpatient Treatment</pre>
+        <h3>أنواع القواعد</h3>
+        <table>
+          <tr>
+            <th>النوع</th>
+            <th>الوظيفة</th>
+          </tr>
+          <tr>
+            <td>Clinical Selection Rules</td>
+            <td>اختيار العلاج بناء على التشخيص وبيانات المريض.</td>
+          </tr>
+          <tr>
+            <td>Renal Dose Rules</td>
+            <td>تعديل الجرعة بناء على Creatinine Clearance.</td>
+          </tr>
+          <tr>
+            <td>Hepatic Dose Rules</td>
+            <td>تعديل أو منع الدواء حسب Child-Pugh.</td>
+          </tr>
+          <tr>
+            <td>Safety Rules</td>
+            <td>الحساسية، الحمل، العمر، التداخلات، موانع الاستخدام.</td>
+          </tr>
+          <tr>
+            <td>Alternative Rules</td>
+            <td>اختيار بديل عند منع العلاج الأول.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="ai-workflow">
+        <h2>9. AI-Assisted Rule Engine Workflow</h2>
+        <p>
+          يمكن استخدام مساعد ذكاء اصطناعي قوي مثل ChatGPT أو Codex لمساعدة المستخدم في فهم البروتوكول وتقسيمه وتحويله إلى Rule Engine. دور الذكاء الاصطناعي هنا هو تجهيز قواعد مسودة قابلة للمراجعة، وليس اتخاذ قرار علاجي مباشر للمريض.
+        </p>
+
+        <h3>المسار الأساسي المقترح للنسخة الأولى</h3>
+        <pre>1. المستخدم يضيف البروتوكول داخل التطبيق
+2. المستخدم ينسخ البروتوكول أو أجزاء منه إلى ChatGPT/Codex
+3. AI يقسم البروتوكول إلى أقسام وتوصيات وقواعد
+4. AI يخرج ملف Rule Engine JSON
+5. المستخدم يستورد JSON داخل التطبيق
+6. التطبيق يتحقق من صحة القواعد
+7. القواعد تدخل كـ Draft
+8. المستخدم يراجع ويختبر
+9. القواعد تصبح Approved ثم Active</pre>
+
+        <h3>هل نحتاج AI API داخل التطبيق؟</h3>
+        <table>
+          <tr>
+            <th>الاختيار</th>
+            <th>الوصف</th>
+            <th>متى نستخدمه؟</th>
+          </tr>
+          <tr>
+            <td>AI خارج التطبيق + Import JSON</td>
+            <td>استخدام ChatGPT/Codex خارج التطبيق، ثم استيراد ملف JSON.</td>
+            <td>أفضل اختيار للـ MVP لأنه يحافظ على التشغيل المحلي والأوفلاين.</td>
+          </tr>
+          <tr>
+            <td>AI API داخل التطبيق</td>
+            <td>زر داخل التطبيق: Generate Rule Engine by AI.</td>
+            <td>مرحلة لاحقة، يحتاج إنترنت أو AI service ومفتاح API.</td>
+          </tr>
+          <tr>
+            <td>AI محلي Offline</td>
+            <td>تشغيل موديل ذكاء اصطناعي على جهاز محلي.</td>
+            <td>اختيار متقدم، يحتاج جهاز قوي وإعدادات أكثر.</td>
+          </tr>
+        </table>
+
+        <h3>صيغة Rule Engine JSON المقترحة</h3>
+        <pre>{
+  "protocolCode": "CAP-LOCAL-2026",
+  "protocolVersion": "1.0",
+  "diagnosisCode": "CAP",
+  "rules": [
+    {
+      "ruleName": "Outpatient CAP without comorbidities",
+      "ruleType": "ClinicalSelection",
+      "conditions": [
+        { "field": "diagnosisCode", "operator": "eq", "value": "CAP" },
+        { "field": "careSetting", "operator": "eq", "value": "outpatient" },
+        { "field": "comorbidities", "operator": "is_empty" },
+        { "field": "allergies", "operator": "not_contains", "value": "penicillin" }
+      ],
+      "recommendation": {
+        "drug": "Amoxicillin",
+        "dose": "1 g",
+        "frequency": "TID",
+        "duration": "5 days",
+        "route": "PO"
+      },
+      "source": {
+        "sectionTitle": "Outpatient Treatment",
+        "evidenceText": "Original guideline text used to create this rule"
+      },
+      "aiConfidence": 0.92,
+      "status": "Draft"
+    }
+  ],
+  "doseAdjustments": [
+    {
+      "drug": "Levofloxacin",
+      "renalFunction": { "crClMin": 20, "crClMax": 49 },
+      "adjustedDose": "750 mg",
+      "frequency": "Q48H",
+      "sourceSection": "Renal Dose Adjustment"
+    }
+  ],
+  "safetyRules": [
+    {
+      "checkType": "Allergy",
+      "trigger": "allergy=penicillin",
+      "affectedDrugClass": "beta-lactam",
+      "action": "Block",
+      "message": "Avoid beta-lactams in severe penicillin allergy"
+    }
+  ]
+}</pre>
+
+        <h3>AI Validator Report</h3>
+        <p>
+          بعد توليد القواعد، يمكن استخدام AI مرة ثانية كمراجع. التقرير يساعد المستخدم على معرفة ما إذا كانت القواعد تغطي البروتوكول بشكل جيد.
+        </p>
+        <pre>Coverage Report:
+- تم استخراج 18 توصية من البروتوكول
+- 14 توصية تحولت إلى Rules واضحة
+- 3 توصيات تحتاج تأكيد بشري
+- جدول renal dose adjustment يحتاج مراجعة
+- توجد قاعدة Allergy قد تتعارض مع Alternative Therapy
+- كل Rule يجب ربطها بقسم ومصدر نصي داخل البروتوكول</pre>
+
+        <div class="danger note">
+          القاعدة الناتجة من AI لا يتم تفعيلها مباشرة. يتم حفظها كـ Draft، ثم تمر بالمراجعة والاختبار والاعتماد.
+        </div>
+      </section>
+
+      <section id="evaluation">
+        <h2>10. تقييم المريض وإخراج التوصية</h2>
+        <p>
+          بعد اختيار التشخيص، تظهر للمستخدم فقط البيانات المهمة لهذا التشخيص. هذا يقلل الضغط ويجعل الواجهة مناسبة للويب والموبايل.
+        </p>
+        <h3>بيانات المريض الأساسية</h3>
+        <ul>
+          <li>العمر.</li>
+          <li>الوزن.</li>
+          <li>الجنس.</li>
+          <li>الحساسية.</li>
+          <li>الحمل: نعم، لا، غير معروف.</li>
+          <li>الأمراض المزمنة.</li>
+          <li>الأدوية الحالية لفحص التداخلات.</li>
+          <li>Serum Creatinine أو CrCl.</li>
+          <li>Child-Pugh عند الحاجة.</li>
+          <li>مكان الرعاية: Outpatient, Inpatient, ICU.</li>
+          <li>عوامل شدة المرض مثل CURB-65 في CAP.</li>
+        </ul>
+        <h3>تدفق التقييم</h3>
+        <pre>1. Load active protocol for selected diagnosis
+2. Collect patient factors
+3. Calculate derived values, مثل CrCl
+4. Run severity scoring if needed
+5. Match clinical rules
+6. Select recommendation
+7. Apply dose adjustment
+8. Run safety checks
+9. Build explanation
+10. Return result with source protocol link</pre>
+      </section>
+
+      <section id="dose">
+        <h2>11. تعديل الجرعات حسب وظائف الكلى والكبد</h2>
+        <p>
+          إذا كان المريض لديه فشل كلوي أو CrCl منخفض، النظام يطابق الدواء مع جدول تعديل الجرعات المخزن في قاعدة البيانات.
+        </p>
+        <h3>مثال</h3>
+        <pre>Input:
+Diagnosis = CAP
+Recommended drug = Levofloxacin
+CrCl = 25 mL/min
+
+Dose Rule:
+IF drug = Levofloxacin
+AND CrCl between 20 and 49
+THEN dose = 750 mg every 48 hours
+
+Output:
+Levofloxacin 750 mg Q48H
+Reason:
+Dose adjusted because CrCl = 25 mL/min
+Source:
+CAP Local Protocol v1.2</pre>
+        <div class="warning note">
+          لا يتم افتراض الحمل أو الحساسية كبيانات آمنة عند غيابها. يتم عرض حالة "غير معروف" وتحذير للمستخدم.
+        </div>
+      </section>
+
+      <section id="source">
+        <h2>12. فتح البروتوكول المستخدم من قاعدة بيانات التطبيق</h2>
+        <p>
+          بعد ظهور نتيجة العلاج، يعرض التطبيق ملحوظة تحت التوصية توضح اسم البروتوكول والنسخة والقسم المستخدم. عند الضغط على هذه الملحوظة يفتح البروتوكول الكامل الذي سبق إضافته وتخزينه في قاعدة البيانات المحلية.
+        </p>
+        <h3>مثال واجهة النتيجة</h3>
+        <pre>العلاج المقترح:
+Levofloxacin 750 mg every 48 hours لمدة 5 أيام
+
+سبب تعديل الجرعة:
+CrCl = 25 mL/min
+
+بناء على:
+CAP Local Protocol v1.2
+Section: Outpatient treatment with allergy or renal impairment
+
+اضغط هنا لفتح البروتوكول الكامل</pre>
+        <h3>بيانات الربط المطلوبة</h3>
+        <pre>{
+  "recommendationId": "rec-001",
+  "drugName": "Levofloxacin",
+  "dose": "750 mg",
+  "frequency": "Q48H",
+  "sourceGuideline": {
+    "guidelineId": "guideline-123",
+    "title": "CAP Local Protocol",
+    "version": "1.2",
+    "sectionId": "section-45",
+    "sectionTitle": "Outpatient treatment"
+  }
+}</pre>
+        <div class="note">
+          الفتح يكون من قاعدة بيانات النظام الداخلية، وليس من الإنترنت. يمكن الاحتفاظ بالرابط الأصلي كمعلومة مرجعية فقط.
+        </div>
+      </section>
+
+      <section id="data">
+        <h2>13. نموذج البيانات الأساسي</h2>
+        <table>
+          <tr>
+            <th>Entity</th>
+            <th>الغرض</th>
+          </tr>
+          <tr>
+            <td>Disease</td>
+            <td>التشخيصات والأمراض والتخصصات.</td>
+          </tr>
+          <tr>
+            <td>DiseaseAlias</td>
+            <td>اختصارات وأسماء بديلة وأخطاء إملائية شائعة.</td>
+          </tr>
+          <tr>
+            <td>Guideline</td>
+            <td>البروتوكول الكامل وبيانات المصدر والنسخة والحالة.</td>
+          </tr>
+          <tr>
+            <td>GuidelineSection</td>
+            <td>أقسام البروتوكول، مثل علاج outpatient أو inpatient.</td>
+          </tr>
+          <tr>
+            <td>GuidelineAttachment</td>
+            <td>ملفات PDF أو HTML الأصلية التي تم رفعها مع البروتوكول.</td>
+          </tr>
+          <tr>
+            <td>ClinicalRule</td>
+            <td>قاعدة اختيار العلاج.</td>
+          </tr>
+          <tr>
+            <td>RuleCondition</td>
+            <td>الشروط التي يجب تحققها لتطبيق القاعدة.</td>
+          </tr>
+          <tr>
+            <td>TherapyRecommendation</td>
+            <td>العلاج أو المضاد الحيوي والجرعة والمدة.</td>
+          </tr>
+          <tr>
+            <td>RenalDoseAdjustment</td>
+            <td>تعديل الجرعات حسب CrCl.</td>
+          </tr>
+          <tr>
+            <td>HepaticDoseAdjustment</td>
+            <td>تعديل الجرعات حسب Child-Pugh.</td>
+          </tr>
+          <tr>
+            <td>SafetyRule</td>
+            <td>الحساسية، الحمل، العمر، التداخلات، موانع الاستخدام.</td>
+          </tr>
+          <tr>
+            <td>RuleTestCase</td>
+            <td>اختبارات القواعد قبل التفعيل.</td>
+          </tr>
+          <tr>
+            <td>RuleImportBatch</td>
+            <td>دفعة استيراد قواعد من JSON ناتج من AI أو محرر خارجي.</td>
+          </tr>
+          <tr>
+            <td>AiReviewReport</td>
+            <td>تقرير مراجعة AI يوضح التغطية، التعارضات، والنقاط التي تحتاج مراجعة بشرية.</td>
+          </tr>
+          <tr>
+            <td>OfflineRuleSnapshot</td>
+            <td>نسخة read-only من القواعد المعتمدة التي يتم تنزيلها للموبايل عند دعم الأوفلاين.</td>
+          </tr>
+          <tr>
+            <td>SyncQueue</td>
+            <td>تخزين التقييمات أو الأحداث التي تمت Offline لحين المزامنة.</td>
+          </tr>
+          <tr>
+            <td>AuditLog</td>
+            <td>تسجيل كل تعديل ومن قام به ومتى.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="api">
+        <h2>14. واجهات API المقترحة</h2>
+        <table>
+          <tr>
+            <th>Endpoint</th>
+            <th>الوظيفة</th>
+          </tr>
+          <tr>
+            <td><code>GET /api/v1/diseases/search?q=cap</code></td>
+            <td>البحث الذكي عن التشخيصات.</td>
+          </tr>
+          <tr>
+            <td><code>POST /api/v1/evaluations</code></td>
+            <td>تقييم حالة مريض وإرجاع العلاج المقترح.</td>
+          </tr>
+          <tr>
+            <td><code>GET /api/v1/guidelines/{id}</code></td>
+            <td>فتح البروتوكول الكامل من قاعدة البيانات.</td>
+          </tr>
+          <tr>
+            <td><code>GET /api/v1/guidelines/{id}/sections/{sectionId}</code></td>
+            <td>فتح قسم محدد من البروتوكول.</td>
+          </tr>
+          <tr>
+            <td><code>POST /api/v1/guidelines</code></td>
+            <td>إضافة بروتوكول جديد.</td>
+          </tr>
+          <tr>
+            <td><code>POST /api/v1/guidelines/{id}/attachments</code></td>
+            <td>رفع PDF أو HTML أو ملف نصي للبروتوكول.</td>
+          </tr>
+          <tr>
+            <td><code>POST /api/v1/guidelines/{id}/rules/import</code></td>
+            <td>استيراد Rule Engine JSON كبداية Draft Rules.</td>
+          </tr>
+          <tr>
+            <td><code>POST /api/v1/guidelines/{id}/ai/generate-rules</code></td>
+            <td>اختياري لاحقا: توليد Draft Rules من داخل التطبيق عبر AI API.</td>
+          </tr>
+          <tr>
+            <td><code>GET /api/v1/guidelines/{id}/ai-review-report</code></td>
+            <td>عرض تقرير مراجعة AI للقواعد المستوردة أو المولدة.</td>
+          </tr>
+          <tr>
+            <td><code>POST /api/v1/rules</code></td>
+            <td>إضافة قاعدة علاجية.</td>
+          </tr>
+          <tr>
+            <td><code>POST /api/v1/rules/{id}/test</code></td>
+            <td>اختبار قاعدة واحدة.</td>
+          </tr>
+          <tr>
+            <td><code>POST /api/v1/testing/run-suite</code></td>
+            <td>تشغيل اختبارات البروتوكول بالكامل.</td>
+          </tr>
+          <tr>
+            <td><code>GET /api/v1/offline/snapshot</code></td>
+            <td>تنزيل نسخة الأوفلاين من التشخيصات والبروتوكولات والقواعد المفعلة.</td>
+          </tr>
+          <tr>
+            <td><code>POST /api/v1/sync/evaluations</code></td>
+            <td>رفع التقييمات التي تمت أثناء الأوفلاين عند عودة الاتصال.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="ui">
+        <h2>15. شاشات التطبيق</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>شاشات الاستخدام السريري</h3>
+            <ul>
+              <li>تسجيل الدخول.</li>
+              <li>البحث عن التشخيص.</li>
+              <li>إدخال بيانات المريض.</li>
+              <li>نتيجة العلاج.</li>
+              <li>التحذيرات والبدائل.</li>
+              <li>شرح القرار.</li>
+              <li>فتح البروتوكول المستخدم.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>شاشات الإدارة</h3>
+            <ul>
+              <li>إدارة التشخيصات.</li>
+              <li>إدارة البروتوكولات.</li>
+              <li>Guideline Builder.</li>
+              <li>Protocol Builder لإضافة البروتوكول كأقسام وجداول.</li>
+              <li>Rule Builder.</li>
+              <li>Import AI-generated Rule Engine JSON.</li>
+              <li>AI Review Report.</li>
+              <li>Dose Adjustment Tables.</li>
+              <li>Safety Rules.</li>
+              <li>Testing Dashboard.</li>
+              <li>Audit Log.</li>
+              <li>Offline Sync Status.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note">
+          تعديل القواعد والبروتوكولات يفضل أن يكون عبر واجهة Web داخلية لأن إدخال الجداول والقواعد على شاشة موبايل سيكون مرهقا. أما التقييم وعرض النتائج فيعملان جيدا على الموبايل.
+        </div>
+      </section>
+
+      <section id="onprem">
+        <h2>16. التشغيل بدون سيرفر خارجي</h2>
+        <p>
+          يتم تشغيل النظام داخل المكان نفسه. يمكن أن يكون على جهاز PC مخصص أو Mini Server أو جهاز داخل شبكة المستشفى.
+        </p>
+        <pre>Local Machine:
+  - ASP.NET Core Backend
+  - PostgreSQL / SQL Server
+  - Web App build
+
+Users:
+  - Web browser on same network
+  - Android app later on same Wi-Fi
+
+Example:
+  http://192.168.1.20:5000</pre>
+        <h3>فوائد هذا الاختيار</h3>
+        <ul>
+          <li>لا يعتمد على Cloud أو سيرفر خارجي.</li>
+          <li>البروتوكولات والقواعد محفوظة داخليا.</li>
+          <li>التعديل يتم من التطبيق نفسه.</li>
+          <li>نفس القواعد تخدم الويب والموبايل.</li>
+          <li>يمكن إضافة نسخ احتياطي محلي أو تصدير دوري.</li>
+        </ul>
+      </section>
+
+      <section id="offline">
+        <h2>17. دعم الأوفلاين</h2>
+        <p>
+          يمكن جعل التطبيق يدعم الأوفلاين بطريقة آمنة عبر حفظ نسخة محلية read-only من البروتوكولات والقواعد المعتمدة. عند غياب الاتصال بالـ Backend المحلي، يستطيع المستخدم إجراء تقييمات اعتمادا على آخر نسخة تم تنزيلها.
+        </p>
+        <h3>ما الذي يعمل Offline؟</h3>
+        <ul>
+          <li>البحث في التشخيصات التي تم تنزيلها سابقا.</li>
+          <li>اختيار التشخيص وإدخال بيانات المريض.</li>
+          <li>تشغيل Lightweight Rule Runner على القواعد المعتمدة فقط.</li>
+          <li>حساب CrCl وتعديل الجرعات حسب الجداول المحفوظة محليا.</li>
+          <li>عرض التحذيرات والبدائل.</li>
+          <li>فتح البروتوكول المخزن محليا داخل التطبيق.</li>
+          <li>حفظ التقييمات مؤقتا لحين المزامنة.</li>
+        </ul>
+        <h3>ما الذي يحتاج اتصال بالـ Backend المحلي؟</h3>
+        <ul>
+          <li>إضافة أو تعديل بروتوكول.</li>
+          <li>استيراد Rule Engine جديد.</li>
+          <li>اعتماد أو تفعيل بروتوكول.</li>
+          <li>إدارة المستخدمين والصلاحيات.</li>
+          <li>تشغيل الاختبارات الشاملة والـ regression suite.</li>
+          <li>النسخ الاحتياطي والمزامنة بين الأجهزة.</li>
+        </ul>
+        <h3>تصميم الأوفلاين</h3>
+        <pre>Local Backend
+  -> Active Guidelines
+  -> Active Rules
+  -> Dose Tables
+  -> Safety Rules
+  -> Offline Snapshot
+
+Mobile App
+  -> SQLite local database
+  -> Read-only active rules
+  -> Offline evaluations queue
+  -> Sync when connection returns</pre>
+        <div class="warning note">
+          في الأوفلاين لا يتم إنشاء أو تعديل قواعد علاجية. التعديل يظل من خلال Backend محلي حتى يبقى هناك مراجعة وسجل Audit واختبارات قبل التفعيل.
+        </div>
+      </section>
+
+      <section id="security">
+        <h2>18. الصلاحيات والمراجعة</h2>
+        <table>
+          <tr>
+            <th>الدور</th>
+            <th>الصلاحيات</th>
+          </tr>
+          <tr>
+            <td>Clinical Pharmacist</td>
+            <td>اختيار التشخيص، تقييم المريض، عرض التوصيات، فتح البروتوكول.</td>
+          </tr>
+          <tr>
+            <td>Guideline Editor</td>
+            <td>إضافة وتعديل البروتوكولات كمسودة.</td>
+          </tr>
+          <tr>
+            <td>Clinical Reviewer</td>
+            <td>مراجعة القواعد والتأكد من مطابقتها للبروتوكول.</td>
+          </tr>
+          <tr>
+            <td>Pharmacy Manager</td>
+            <td>إدارة الأدوية والجرعات والقواعد.</td>
+          </tr>
+          <tr>
+            <td>System Admin</td>
+            <td>إدارة المستخدمين، تفعيل البروتوكولات، النسخ الاحتياطي.</td>
+          </tr>
+        </table>
+        <div class="danger note">
+          لا يتم تفعيل أي بروتوكول أو Rule تم إنشاؤه بمساعدة AI إلا بعد مراجعة بشرية واختبارات ناجحة.
+        </div>
+      </section>
+
+      <section id="testing">
+        <h2>19. الاختبارات والتحقق السريري</h2>
+        <p>
+          كل بروتوكول يجب أن يحتوي على مجموعة اختبارات تغطي الحالات الشائعة والخطرة.
+        </p>
+        <table>
+          <tr>
+            <th>Scenario</th>
+            <th>Expected Result</th>
+          </tr>
+          <tr>
+            <td>مريض CAP بدون حساسية وCrCl طبيعي</td>
+            <td>اقتراح first-line therapy من البروتوكول.</td>
+          </tr>
+          <tr>
+            <td>مريض لديه Penicillin allergy</td>
+            <td>استبعاد beta-lactams واقتراح بديل.</td>
+          </tr>
+          <tr>
+            <td>CrCl = 25 mL/min</td>
+            <td>تعديل الجرعة حسب جدول الكلى.</td>
+          </tr>
+          <tr>
+            <td>حمل غير معروف</td>
+            <td>إظهار تحذير وعدم افتراض أنها ليست حامل.</td>
+          </tr>
+          <tr>
+            <td>دواء حالي يتداخل مع العلاج</td>
+            <td>إظهار DDI warning أو اقتراح بديل.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="phases">
+        <h2>20. مراحل التنفيذ</h2>
+
+        <div class="phase">
+          <h3>المرحلة 1: تأسيس المشروع</h3>
+          <ul>
+            <li>إنشاء Backend ASP.NET Core.</li>
+            <li>إنشاء قاعدة البيانات.</li>
+            <li>إعداد React Native + Expo Web.</li>
+            <li>إعداد Swagger/OpenAPI.</li>
+            <li>إعداد تسجيل الدخول والصلاحيات.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 2: Disease Catalog</h3>
+          <ul>
+            <li>إضافة جدول التشخيصات.</li>
+            <li>إضافة aliases والاختصارات.</li>
+            <li>بناء البحث الذكي والفلاتر.</li>
+            <li>بناء شاشة اختيار التشخيص.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 3: Guideline Management</h3>
+          <ul>
+            <li>إضافة البروتوكولات وأقسامها.</li>
+            <li>دعم إضافة البروتوكول بصيغ PDF أو HTML أو Text أو Manual Sections.</li>
+            <li>تخزين النص الكامل داخل قاعدة البيانات.</li>
+            <li>إضافة workflow: Draft, Review, Approved, Active.</li>
+            <li>بناء شاشة عرض البروتوكول الكامل.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 4: Protocol Builder + AI Rule Import</h3>
+          <ul>
+            <li>بناء شاشة Protocol Builder لإضافة الأقسام والجداول والتوصيات.</li>
+            <li>دعم استيراد Rule Engine JSON ناتج من ChatGPT أو Codex.</li>
+            <li>التحقق من صحة القواعد المستوردة: operators، الأدوية، التشخيص، الجرعات، والمصدر.</li>
+            <li>حفظ القواعد المستوردة كـ Draft Rules فقط.</li>
+            <li>إضافة AI Review Report لتوضيح التغطية والتعارضات والنقاط التي تحتاج مراجعة.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 5: Rule Engine MVP</h3>
+          <ul>
+            <li>تعريف ClinicalRule وRuleCondition.</li>
+            <li>تشغيل شروط مثل eq, gt, lt, contains, not_contains, between.</li>
+            <li>ربط كل قاعدة بمصدرها داخل البروتوكول.</li>
+            <li>إرجاع توصية علاجية أولية.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 6: Patient Evaluation</h3>
+          <ul>
+            <li>بناء نموذج إدخال بيانات المريض.</li>
+            <li>تشغيل التقييم من الواجهة.</li>
+            <li>عرض العلاج والجرعة والمدة.</li>
+            <li>إضافة source guideline note القابلة للضغط.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 7: Dose Adjustment</h3>
+          <ul>
+            <li>حساب CrCl.</li>
+            <li>إضافة renal adjustment tables.</li>
+            <li>إضافة hepatic adjustment tables.</li>
+            <li>عرض الجرعة قبل وبعد التعديل.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 8: Safety Pipeline</h3>
+          <ul>
+            <li>فحص الحساسية.</li>
+            <li>فحص الحمل.</li>
+            <li>فحص الكلى والكبد.</li>
+            <li>فحص العمر.</li>
+            <li>فحص التداخلات الدوائية.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 9: Explainability</h3>
+          <ul>
+            <li>شرح سبب اختيار العلاج.</li>
+            <li>شرح سبب رفض البدائل.</li>
+            <li>عرض العوامل المؤثرة.</li>
+            <li>عرض مصدر البروتوكول والنسخة والقسم.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 10: Testing Dashboard</h3>
+          <ul>
+            <li>إضافة test cases لكل قاعدة.</li>
+            <li>تشغيل اختبارات البروتوكول.</li>
+            <li>منع التفعيل عند فشل اختبارات حرجة.</li>
+            <li>تسجيل نتائج الاختبارات.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 11: Offline Snapshot + Sync</h3>
+          <ul>
+            <li>توليد Offline Snapshot من القواعد والبروتوكولات المفعلة.</li>
+            <li>إضافة SQLite داخل تطبيق الموبايل لاحقا.</li>
+            <li>إضافة Lightweight Rule Runner لتشغيل القواعد المعتمدة Offline.</li>
+            <li>إضافة Sync Queue لحفظ التقييمات ورفعها عند عودة الاتصال.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <h3>المرحلة 12: تجهيز التشغيل المحلي والموبايل لاحقا</h3>
+          <ul>
+            <li>تحزيم النظام للتشغيل على جهاز محلي.</li>
+            <li>إضافة backup وrestore.</li>
+            <li>تحسين الواجهة لتناسب الهاتف.</li>
+            <li>إعداد Android build لاحقا عند الحاجة.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="mvp">
+        <h2>21. MVP المقترح كبداية</h2>
+        <p>للبداية العملية، نقترح بناء نسخة أولى صغيرة لكنها حقيقية:</p>
+        <ul>
+          <li>تشخيصات Respiratory فقط.</li>
+          <li>CAP كأول بروتوكول كامل.</li>
+          <li>بحث ذكي عن التشخيص.</li>
+          <li>إضافة البروتوكول داخل التطبيق كأقسام ونص كامل.</li>
+          <li>استيراد Rule Engine JSON تم توليده بواسطة ChatGPT أو Codex خارج التطبيق.</li>
+          <li>إدخال بيانات المريض.</li>
+          <li>Rule Engine بسيط لكنه قابل للتوسع.</li>
+          <li>Renal dose adjustment.</li>
+          <li>عرض مصدر البروتوكول وفتحه من قاعدة البيانات.</li>
+          <li>اختبارات أساسية قبل التفعيل.</li>
+          <li>نسخة Offline Snapshot للقراءة فقط لاحقا بعد ثبات أول إصدار.</li>
+        </ul>
+        <div class="note">
+          بعد نجاح MVP، يتم إضافة COPD Exacerbation وHAP وUTI ثم Cardiology تدريجيا.
+        </div>
+      </section>
+
+      <section id="final">
+        <h2>22. النتيجة النهائية المتوقعة</h2>
+        <p>
+          في النهاية سيكون لدينا نظام محلي قابل للتوسع، يسمح بإدخال البروتوكولات وتحويلها إلى قواعد علاجية، ثم استخدام هذه القواعد لاختيار العلاج المناسب للمريض مع عرض السبب والجرعة والتحذيرات والبروتوكول المستخدم. كما سيدعم لاحقا التشغيل على الموبايل مع أوفلاين محدود وآمن يعتمد على آخر نسخة معتمدة من القواعد والبروتوكولات.
+        </p>
+        <div>
+          <span class="tag">On-Premise</span>
+          <span class="tag">React Native Web/Mobile</span>
+          <span class="tag">ASP.NET Core</span>
+          <span class="tag">Rule Engine</span>
+          <span class="tag">Dose Adjustment</span>
+          <span class="tag">Guideline Linked Results</span>
+          <span class="tag">AI Rule Import</span>
+          <span class="tag">Offline-first Ready</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

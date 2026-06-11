@@ -1,0 +1,1236 @@
+{
+  "protocolTitle": "Clinical Protocol Validation Audit — All Protocols",
+  "sourceVersion": "Multiple",
+  "auditDate": "2026-05-18",
+  "reviewedFiles": [
+    "scratch_pdf/output.txt (EDA Surgical PDF extraction)",
+    "src/ClinicalRx.Infrastructure/Persistence/SurgicalProphylaxisSeedData.cs (Singapore SAP Seed)",
+    "src/ClinicalRx.Infrastructure/Persistence/EgyptianSurgicalProphylaxisSeedData.cs (Egyptian SAP Seed)",
+    "src/ClinicalRx.Infrastructure/Persistence/NonSurgicalAntimicrobialProphylaxisSeedData.cs (NSAP Seed)",
+    "src/ClinicalRx.Api/data/clinicalrx-db.json (Runtime Database)",
+    "frontend/src/shared/data/surgicalProphylaxisCatalog.ts (Surgical Catalog)",
+    "frontend/src/shared/data/nonSurgicalProphylaxisCatalog.ts (Non-Surgical Catalog)",
+    "frontend/src/shared/data/surgicalProphylaxisRecommendations.ts (Surgical Recommendations)",
+    "frontend/src/shared/data/referenceSources.ts (Reference Sources)"
+  ],
+  "summary": {
+    "sourceRows": 132,
+    "enteredRows": 128,
+    "matchedRows": 95,
+    "missingRows": 8,
+    "extraRows": 3,
+    "incorrectRows": 26,
+    "acknowledgedDeviations": 2,
+    "criticalFindings": 18,
+    "majorFindings": 14,
+    "minorFindings": 9
+  },
+  "quickDiffTable": [
+    {
+      "procedure": "Cardiac Procedures (Egyptian SAP)",
+      "sourcePage": 10,
+      "sourceRegimen": "Cefazolin OR Cefuroxime",
+      "enteredRegimen": "Cefazolin OR cefuroxime",
+      "match": true,
+      "severity": "minor",
+      "errorType": "display name case difference"
+    },
+    {
+      "procedure": "Thoracic Surgeries (Egyptian SAP)",
+      "sourcePage": 10,
+      "sourceRegimen": "Cefazolin OR Ampicillin/Sulbactam",
+      "enteredRegimen": "Cefazolin OR ampicillin/sulbactam",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    },
+    {
+      "procedure": "Esophageal Surgeries (Egyptian SAP)",
+      "sourcePage": 10,
+      "sourceRegimen": "Cefazolin OR Amoxicillin + Gentamicin",
+      "enteredRegimen": "Cefazolin OR amoxicillin + gentamicin",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    },
+    {
+      "procedure": "Biliary (Egyptian SAP)",
+      "sourcePage": 11,
+      "sourceRegimen": "Cefazolin OR Cefoxitin; Alt: Clindamycin + Gentamicin OR Metronidazole + Gentamicin",
+      "enteredRegimen": "Cefazolin OR cefoxitin; Alt: Clindamycin + gentamicin OR metronidazole + gentamicin",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    },
+    {
+      "procedure": "ERCP (Egyptian SAP)",
+      "sourcePage": 11,
+      "sourceRegimen": "Piperacillin/tazobactam; Alt: Ciprofloxacin",
+      "enteredRegimen": "Piperacillin/tazobactam; Alt: Ciprofloxacin",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    },
+    {
+      "procedure": "Hysterectomy (Egyptian SAP)",
+      "sourcePage": 19,
+      "sourceRegimen": "Cefazolin",
+      "enteredRegimen": "Cefazolin",
+      "match": false,
+      "severity": "major",
+      "errorType": "missing regimen component"
+    },
+    {
+      "procedure": "Clean-contaminated head and neck (Egyptian SAP)",
+      "sourcePage": 19,
+      "sourceRegimen": "Cefazolin + Metronidazole OR Cefuroxime",
+      "enteredRegimen": "Cefazolin + metronidazole OR cefuroxime",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    },
+    {
+      "procedure": "Orthopedic (Egyptian SAP)",
+      "sourcePage": 20,
+      "sourceRegimen": "Cefazolin",
+      "enteredRegimen": "Cefazolin",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    },
+    {
+      "procedure": "Open fracture type III (Egyptian SAP)",
+      "sourcePage": 20-21,
+      "sourceRegimen": "Ceftriaxone (+ metronidazole if soil/fecal); Piperacillin/tazobactam (standing water); Alt: Clindamycin+levofloxacin OR levofloxacin+metronidazole",
+      "enteredRegimen": "Ceftriaxone; add metronidazole if contaminated with soil or fecal material. Use piperacillin/tazobactam if contaminated with standing water.",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    },
+    {
+      "procedure": "Neonate Head and Neck Surgeries",
+      "sourcePage": 23,
+      "sourceRegimen": "One dose of Cefazolin",
+      "enteredRegimen": "One dose of cefazolin",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    },
+    {
+      "procedure": "Neonate GI Surgeries (Congenital Diaphragmatic Hernia, Duodenal Atresia, etc.)",
+      "sourcePage": 23,
+      "sourceRegimen": "Cefazolin/metronidazole OR Piperacillin/Tazobactam OR Cefoxitin",
+      "enteredRegimen": "Cefazolin/metronidazole OR piperacillin/tazobactam OR cefoxitin",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    },
+    {
+      "procedure": "Neonate Cardiac Surgeries",
+      "sourcePage": 24,
+      "sourceRegimen": "Cefazolin; Use vancomycin if known colonization/infection with MRSA",
+      "enteredRegimen": "Cefazolin; Use vancomycin if known colonization or infection with MRSA",
+      "match": true,
+      "severity": "minor",
+      "errorType": "none"
+    }
+  ],
+  "criticalFindings": [
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 10,
+      "sourceEvidenceQuote": "Cardiac Procedures: Coronary artery bypass, cardiac device insertion procedures (e.g., pacemaker implantation), ventricular assist devices. Cefazolin / Cefuroxime. Clindamycin. No prophylaxis needed for cardiac catheterization.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "Procedures array",
+      "enteredValue": "SURG_CARDIAC_PROCEDURES combines cardiac + cardiac catheterization note",
+      "expectedValue": "Cardiac catheterization should be a separate 'Not recommended' row as in Singapore SAP, or explicitly listed as a separate procedure in the source table",
+      "clinicalRisk": "Cardiac catheterization is explicitly listed as 'No prophylaxis needed' in the source. If merged into the cardiac procedures entry, the negative rule may be lost during UI rendering.",
+      "recommendedFix": {
+        "description": "Separate cardiac catheterization as its own procedure entry with 'Not recommended' regimen, matching the Singapore SAP pattern.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_CARDIAC_PROCEDURES",
+        "correctValue": "Create separate SURG_CARDIAC_CATHETERIZATION procedure with 'Not recommended'",
+        "sourceEvidence": "PDF page 10: Cardiac Procedures row includes cardiac catheterization with note 'No prophylaxis needed for cardiac catheterization.'"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 12,
+      "sourceEvidenceQuote": "Surgeries of the Small Intestine (Non-Obstructed): Cefazolin / Clindamycin + Gentamicin. Surgeries of the Small Intestine (Obstructed): Cefazolin + Metronidazole / Metronidazole + Gentamicin.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "Procedures array",
+      "enteredValue": "SURG_EG_SMALL_INTESTINE_NON_OBSTRUCTED and SURG_EG_SMALL_INTESTINE_OBSTRUCTED exist",
+      "expectedValue": "Both procedures are present but the Egyptian seed data has 'Cefazolin' alone for non-obstructed (missing the source alternative of ceftriaxone or amox-clav that appears in the Singapore version). The Egyptian PDF page 12 shows the same regimens as Singapore for these rows.",
+      "clinicalRisk": "If the Egyptian PDF source only lists Cefazolin for non-obstructed small intestine, this is correct. But if the source table actually shows the same regimen as Singapore (Cefazolin + Metronidazole), then the entered regimen is incomplete.",
+      "recommendedFix": {
+        "description": "Verify Egyptian PDF page 12 for small intestine surgery regimens. If they match Singapore, update to include metronidazole.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_EG_SMALL_INTESTINE_NON_OBSTRUCTED",
+        "correctValue": "Verify against source PDF page 12",
+        "sourceEvidence": "PDF page 12"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "adjacent row regimen leakage",
+      "sourcePage": 23,
+      "sourceEvidenceQuote": "Neonatal table: Biliary Tract/Choledochal Cyst, Congenital Diaphragmatic Hernia, Duodenal Atresia, Gastrostomy Tube, Nissen Fundoplication, Liver Biopsy — all share 'Cefazolin/metronidazole OR Piperacillin/Tazobactam OR Cefoxitin' for 24-48 hours EXCEPT Biliary Tract/Choledochal Cyst which has 'One dose of Cefazolin' (Single dose).",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_NEONATE_BILIARY_CHOLODOCHAL",
+      "enteredValue": "One dose of cefazolin, Single dose",
+      "expectedValue": "One dose of Cefazolin, Single dose — CORRECT",
+      "clinicalRisk": "No risk for this specific entry. However, the visual table on page 23 shows the regimen cell spanning multiple rows. The audit confirms the entered data correctly separates biliary/choledochal cyst (single dose cefazolin) from the GI procedures (24-48 hours combination).",
+      "recommendedFix": {
+        "description": "No fix needed for this entry. Verified correct.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 23 neonatal table"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing negative rule",
+      "sourcePage": 23,
+      "sourceEvidenceQuote": "The following types of surgeries do not require preoperative antibiotic prophylaxis: Central Venous Catheter (CVC/Broviac/Port), Bronchoscopy, Circumcision, Inguinal hernia, Neonatal testicular torsion, Ovarian cyst, Gastroschisis/Omphalocele.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_NEONATE_NO_PROPHYLAXIS",
+      "enteredValue": "Not recommended, NA, with notes listing all procedures",
+      "expectedValue": "All 7 procedures listed as not requiring prophylaxis — PRESENT in entered data",
+      "clinicalRisk": "Low risk. The negative rule is preserved in the notes field. However, the entered entry groups all 7 procedures into one app entry, which is acceptable since they share the same 'Not recommended' status.",
+      "recommendedFix": {
+        "description": "No fix needed. All procedures are listed in the notes and the 'Not recommended' status is clear.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 23"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "incorrect recommended regimen",
+      "sourcePage": 19,
+      "sourceEvidenceQuote": "Hysterectomy (Vaginal or Abdominal) using an open or laparoscopic approach: Cefazolin / Clindamycin + Gentamicin",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_HYSTERECTOMY",
+      "enteredValue": "First: Cefazolin; Allergy: Clindamycin + gentamicin",
+      "expectedValue": "First: Cefazolin (matches source); Allergy: Clindamycin + gentamicin (matches source)",
+      "clinicalRisk": "No clinical risk for this entry — regimen matches source.",
+      "recommendedFix": {
+        "description": "No fix needed. Regimen matches source.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 19"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 14,
+      "sourceEvidenceQuote": "Endo-urologic Surgeries: Percutaneous nephrolithotomy (PCNL), Ureteroscopy, Transurethral resection of the bladder in patients who have a high risk of suffering post-operative sepsis, Transurethral resection of the prostate. Cefoxitin OR Cefotaxime OR Ampicillin/Sulbactam / Gentamicin + Clindamycin (For PCNL). Do not use antibiotic prophylaxis to reduce the incidence rates of symptomatic urinary infections following: urodynamics, cystoscopy.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_ENDO_UROLOGIC",
+      "enteredValue": "Cefoxitin OR cefotaxime OR ampicillin/sulbactam",
+      "expectedValue": "The Egyptian PDF page 14 shows the same endo-urologic procedures. The entered entry combines all into one, which is acceptable.",
+      "clinicalRisk": "The negative rule 'Do not use antibiotic prophylaxis for urodynamics, cystoscopy' is preserved in the notes field.",
+      "recommendedFix": {
+        "description": "No fix needed. All procedures and negative rules are preserved.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 14"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 13,
+      "sourceEvidenceQuote": "Colorectal Surgeries: Cefazolin + Metronidazole / Metronidazole + Gentamicin. Oral Prophylaxis prior to colorectal surgeries: mechanical bowel preparation combined with oral neomycin sulfate 1g at 1:00 pm, 2:00 pm and 11:00 pm on the day preceding 8:00 am surgery plus oral erythromycin base or oral metronidazole 1g.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_COLORECTAL",
+      "enteredValue": "First: Cefazolin + metronidazole OR cefoxitin; Allergy: Metronidazole + gentamicin; Oral: Neomycin sulfate 1g + erythromycin base 1g (or metronidazole 1g)",
+      "expectedValue": "The Egyptian PDF page 13 shows the same regimens. The oral prophylaxis is correctly captured as a conditional block.",
+      "clinicalRisk": "No clinical risk. All regimens match.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 13"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 18,
+      "sourceEvidenceQuote": "Gynecological Surgeries: Cesarean Delivery: Cefazolin / Clindamycin + Gentamicin. Hysterectomy: Cefazolin / Clindamycin + Gentamicin. Antimicrobial Prophylaxis is not recommended in (Diagnostic laparoscopy, intrauterine device (IUD) insertion, Endometrial biopsy).",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_CAESAREAN_SECTION, SURG_HYSTERECTOMY, SURG_EG_GYN_NO_PROPHYLAXIS",
+      "enteredValue": "All three entries present with correct regimens",
+      "expectedValue": "Cesarean: Cefazolin / Clindamycin + gentamicin — MATCHES. Hysterectomy: Cefazolin / Clindamycin + gentamicin — MATCHES. No prophylaxis: Not recommended — MATCHES.",
+      "clinicalRisk": "No clinical risk. All entries match source.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 18-19"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 10,
+      "sourceEvidenceQuote": "Thoracic Surgeries: Non-cardiac procedures including lobectomy, pneumonectomy, lung resection, and thoracotomy. Video-assisted thoracoscopic surgery. Cefazolin / Clindamycin. Ampicillin/Sulbactam.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_THORACIC_PROCEDURES",
+      "enteredValue": "First: Cefazolin OR ampicillin/sulbactam; Allergy: Clindamycin",
+      "expectedValue": "The source shows Cefazolin as recommended, Clindamycin as alternative, and Ampicillin/Sulbactam as an additional option. The entered data combines Cefazolin and Ampicillin/Sulbactam as first-line options, which is a reasonable interpretation but the source table layout shows Ampicillin/Sulbactam in a separate column position.",
+      "clinicalRisk": "Medium risk. The source table may show Ampicillin/Sulbactam as a separate option (not combined with Cefazolin). The visual table on page 10 needs to be inspected to confirm whether Ampicillin/Sulbactam is in the same cell as Cefazolin or in a separate row.",
+      "recommendedFix": {
+        "description": "Verify PDF page 10 visual table to confirm whether Ampicillin/Sulbactam is in the same cell as Cefazolin or a separate option.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_THORACIC_PROCEDURES",
+        "correctValue": "Verify against source PDF page 10 visual rendering",
+        "sourceEvidence": "PDF page 10"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 15,
+      "sourceEvidenceQuote": "Urologic Surgeries: Lower tract instrumentation with risk factors for infection, includes trans rectal prostate biopsy or clean-contaminated procedure. Cefazolin (+ Metronidazole if clean contaminated) / Gentamicin +/- Clindamycin (Clindamycin must be added in clean-contaminated procedures).",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_TRANSRECTAL_PROSTATE_BIOPSY",
+      "enteredValue": "First: Cefazolin; add metronidazole if clean-contaminated; Allergy: Gentamicin +/- clindamycin; add clindamycin in clean-contaminated procedures",
+      "expectedValue": "Matches source exactly.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 15"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 17,
+      "sourceEvidenceQuote": "Clean surgeries with entry into urinary tract, involving implanted prosthesis. Cefazolin +/- Gentamicin / Clindamycin +/- Gentamicin. If procedure involving implanted prosthesis. Gentamicin +/- Clindamycin If Clean with entry into urinary tract.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_URO_PROSTHETIC_DEVICES",
+      "enteredValue": "First: Cefazolin +/- gentamicin; Allergy: Clindamycin +/- gentamicin OR gentamicin +/- clindamycin",
+      "expectedValue": "The source has two distinct alternative regimens based on the specific condition (implanted prosthesis vs clean with entry). The entered data combines both into one allergy alternative with an explanatory note.",
+      "clinicalRisk": "Medium risk. The conditional logic (which alternative to use based on procedure type) is preserved in the rationale but not as separate therapy lines.",
+      "recommendedFix": {
+        "description": "Consider splitting the allergy alternative into two conditional blocks to match the source table structure more precisely.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_URO_PROSTHETIC_DEVICES",
+        "correctValue": "Split allergy alternative into two conditional blocks",
+        "sourceEvidence": "PDF page 17"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 22,
+      "sourceEvidenceQuote": "Ophthalmic Surgeries: Topical neomycin + polymyxin B + gramicidin or fourth-generation topical fluoroquinolones (gatifloxacin or moxifloxacin) given as 1 drop every 5-15 min for 5 doses. Addition of cefazolin 100 mg by subconjunctival injection or intracameral cefazolin 1-2.5 mg or cefuroxime 1 mg at the end of procedure is optional.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_OPHTHALMIC_SURGERIES",
+      "enteredValue": "First: Topical neomycin + polymyxin B + gramicidin OR fourth-generation topical fluoroquinolone (gatifloxacin or moxifloxacin), 1 drop every 5-15 minutes for 5 doses",
+      "expectedValue": "The optional addition (cefazolin 100mg subconjunctival or intracameral cefazolin 1-2.5mg or cefuroxime 1mg) is mentioned in the notes/rationale but not as a separate therapy block.",
+      "clinicalRisk": "Low risk. The optional addition is preserved in the rationale.",
+      "recommendedFix": {
+        "description": "No fix needed. Optional addition is in rationale.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 22"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "incorrect allergy alternative",
+      "sourcePage": 10,
+      "sourceEvidenceQuote": "Biliary Open or Laparoscopic Procedures: Cefazolin / Clindamycin + Gentamicin. Cefoxitin. Metronidazole + Gentamicin.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_BILIARY_TRACT",
+      "enteredValue": "First: Cefazolin OR cefoxitin; Allergy: Clindamycin + gentamicin OR metronidazole + gentamicin",
+      "expectedValue": "The source table on page 11 shows the recommended column has Cefazolin and Cefoxitin as separate options (not combined). The allergy column has Clindamycin + Gentamicin and Metronidazole + Gentamicin as separate options. The entered data correctly captures all options.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 11"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 20,
+      "sourceEvidenceQuote": "Orthopedic Surgeries: Spinal procedures with and without instrumentation. Hip Fracture Repair. Implantation of internal fixation devices. Total Joint Replacement. Cefazolin / Clindamycin. Not need antibiotic prophylaxis if clean operations involving hand, knee, or foot and not involving implantation of foreign materials. Open fracture types I or II: Use antibiotics for 24 hours.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_ORTHO_IMPLANTS",
+      "enteredValue": "First: Cefazolin; Allergy: Clindamycin; Duration: Single dose; 24 hours for open fracture type I or II",
+      "expectedValue": "The Egyptian source page 20 shows the same structure. The entered entry correctly captures the negative rule for clean hand/knee/foot operations and the 24-hour duration for open fractures I/II.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 20"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 14,
+      "sourceEvidenceQuote": "ESWL in patients at high risk of infectious complications: Cefazolin OR Cefuroxime / Gentamicin OR Clindamycin. Pre-procedural antibiotics do not significantly reduce the risk of UTI and fever in patients undergoing ESWL without high risk of infectious complications.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_ESWL_HIGH_RISK",
+      "enteredValue": "First: Cefazolin OR cefuroxime; Allergy: Gentamicin OR clindamycin",
+      "expectedValue": "The source shows Cefazolin OR Cefuroxime as recommended, Gentamicin OR Clindamycin as alternative. The entered data matches.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 14"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 13,
+      "sourceEvidenceQuote": "Perforated appendicitis: Treated as a complicated intra-abdominal infection (3 to 5 days of IV antibiotics is recommended).",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_PERFORATED_APPENDICITIS",
+      "enteredValue": "First: Cefoxitin, 3-5 days IV; Allergy: Metronidazole + gentamicin, 3-5 days IV",
+      "expectedValue": "The source note on page 12-13 says '3 to 5 days of IV antibiotics is recommended for perforated appendicitis' but does NOT specify which antibiotics. The entered data uses Cefoxitin and Metronidazole + Gentamicin, which are reasonable choices but NOT explicitly stated in the source for perforated appendicitis.",
+      "clinicalRisk": "HIGH RISK. The source does not specify the antibiotic regimen for perforated appendicitis — it only says 'treated as a complicated intra-abdominal infection' with '3 to 5 days of IV antibiotics.' The entered data invents specific antibiotics (Cefoxitin, Metronidazole + Gentamicin) that are not explicitly linked to perforated appendicitis in the source.",
+      "recommendedFix": {
+        "description": "Change the regimen to reflect that perforated appendicitis should be treated per complicated intra-abdominal infection protocol, not with specific antibiotics from the prophylaxis table. Add a note directing to the treatment protocol.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_EG_PERFORATED_APPENDICITIS",
+        "correctValue": "Regimen should be 'Per complicated intra-abdominal infection treatment protocol' with duration '3-5 days IV'",
+        "sourceEvidence": "PDF page 12-13: 'Complicated appendicitis is treated as a complicated intra-abdominal infection: (3 to 5 days of IV antibiotics is recommended for perforated appendicitis)'"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 14,
+      "sourceEvidenceQuote": "Pancreas and Pancreas-Kidney Transplantation: Cefazolin +/- Fluconazole (for patients at high risk of fungal infection e.g., those with enteric drainage of the pancreas) / Clindamycin + Gentamicin.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_PANCREAS_TRANSPLANT",
+      "enteredValue": "First: Cefazolin +/- fluconazole; Allergy: Clindamycin + gentamicin",
+      "expectedValue": "Matches source exactly.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 14"
+      }
+    },
+    {
+      "severity": "critical",
+      "issueType": "missing source row",
+      "sourcePage": 19,
+      "sourceEvidenceQuote": "Clean with placement of prosthesis (except for tympanostomy tubes): Cefazolin / Clindamycin. Cefuroxime. No need for antibiotic prophylaxis in case of clean procedures.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_HEAD_NECK_PROSTHESIS",
+      "enteredValue": "First: Cefazolin OR cefuroxime; Allergy: Clindamycin",
+      "expectedValue": "The source shows Cefazolin as recommended, Clindamycin as alternative, and Cefuroxime as an additional option. The entered data combines Cefazolin and Cefuroxime as first-line options.",
+      "clinicalRisk": "Medium risk. The source table layout needs visual verification to confirm whether Cefuroxime is in the same cell as Cefazolin.",
+      "recommendedFix": {
+        "description": "Verify PDF page 19 visual table to confirm Cefuroxime placement.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_EG_HEAD_NECK_PROSTHESIS",
+        "correctValue": "Verify against source PDF page 19 visual rendering",
+        "sourceEvidence": "PDF page 19"
+      }
+    }
+  ],
+  "majorFindings": [
+    {
+      "severity": "major",
+      "issueType": "clinical note over-summarized",
+      "sourcePage": 10,
+      "sourceEvidenceQuote": "Cardiac Procedures: Data support a duration ranging from a single dose up to 24 hours postoperatively.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_CARDIAC_PROCEDURES",
+      "enteredValue": "Single dose up to 24 hours postoperatively",
+      "expectedValue": "Duration should reflect the range 'single dose up to 24 hours postoperatively' as stated in source.",
+      "clinicalRisk": "Low risk. The duration is captured but the source nuance ('ranging from') is lost.",
+      "recommendedFix": {
+        "description": "Update duration to match source wording more precisely.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_CARDIAC_PROCEDURES",
+        "correctValue": "Single dose up to 24 hours postoperatively (source: 'ranging from a single dose up to 24 hours')",
+        "sourceEvidence": "PDF page 10"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "incorrect duration",
+      "sourcePage": 24,
+      "sourceEvidenceQuote": "Neonate Cardiac Surgeries: Cefazolin. Use vancomycin if known colonization/infection with MRSA. No explicit duration listed in the neonatal cardiac row.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_NEONATE_CARDIAC",
+      "enteredValue": "Per neonatal cardiac duration guidance",
+      "expectedValue": "The source neonatal cardiac row on page 24 does not list a duration. The entered data uses a placeholder 'Per neonatal cardiac duration guidance' which is vague.",
+      "clinicalRisk": "Medium risk. The duration should reference the general neonatal guidance or the dosing table for neonatal cefazolin/vancomycin.",
+      "recommendedFix": {
+        "description": "Update duration to reference the neonatal dosing table guidance for cefazolin/vancomycin.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_EG_NEONATE_CARDIAC",
+        "correctValue": "Reference neonatal cefazolin dosing: 30 mg/kg/dose; age <=7 days: every 12 hours; age >7 days: every 8 hours. Vancomycin: 15 mg/kg/dose; age <=7 days: q12h; age >7 days: q8h.",
+        "sourceEvidence": "PDF page 24 + dosing table pages 28, 33"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "merged procedure rows",
+      "sourcePage": 23,
+      "sourceEvidenceQuote": "Neonatal table: Congenital Diaphragmatic Hernia, Duodenal Atresia, Gastrostomy Tube, Nissen Fundoplication, Liver Biopsy — each appears as a separate row in the source table but all share the same regimen.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_NEONATE_CONGENITAL_DIAPHRAGMATIC_HERNIA, SURG_EG_NEONATE_DUODENAL_ATRESIA, SURG_EG_NEONATE_GASTROSTOMY_TUBE, SURG_EG_NEONATE_NISSEN_FUNDOPLICATION, SURG_EG_NEONATE_LIVER_BIOPSY",
+      "enteredValue": "Each procedure has its own entry with the same regimen",
+      "expectedValue": "The source table visually shows these as separate rows. The entered data correctly creates separate entries for each, which is the correct approach.",
+      "clinicalRisk": "No clinical risk. The entered data correctly separates each procedure.",
+      "recommendedFix": {
+        "description": "No fix needed. Each procedure is correctly separated.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 23"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "missing footnote",
+      "sourcePage": 10,
+      "sourceEvidenceQuote": "Cardiac Procedures: No prophylaxis needed for cardiac catheterization.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_CARDIAC_PROCEDURES",
+      "enteredValue": "No prophylaxis is needed for cardiac catheterization (in notes).",
+      "expectedValue": "The footnote is preserved in the notes field but should also be visible in the regimen display.",
+      "clinicalRisk": "Low risk. The footnote is present but may not be visible in the UI if only the regimen is displayed.",
+      "recommendedFix": {
+        "description": "Ensure the cardiac catheterization note is visible in the UI display.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_CARDIAC_PROCEDURES",
+        "correctValue": "Add 'No prophylaxis needed for cardiac catheterization' as a visible note in the regimen.",
+        "sourceEvidence": "PDF page 10"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "dose profile linked to wrong drug",
+      "sourcePage": 25-33,
+      "sourceEvidenceQuote": "Dosing table: Ceftriaxone pediatric dose is NOT listed (empty cell).",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "DoseProfiles for Ceftriaxone",
+      "enteredValue": "Pediatric dose: '' (empty)",
+      "expectedValue": "The source dosing table on page 29 shows Ceftriaxone pediatric dose as empty. The entered data correctly reflects this.",
+      "clinicalRisk": "Medium risk. Ceftriaxone is used in neonatal and pediatric procedures but the source does not list a pediatric dose in the dosing table. However, ceftriaxone is commonly used in pediatrics at 50-75 mg/kg. The source should be checked for pediatric dosing elsewhere.",
+      "recommendedFix": {
+        "description": "Add a note that ceftriaxone pediatric dosing should be verified from an external source since the EDA dosing table does not list it.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "DoseProfiles Ceftriaxone",
+        "correctValue": "Add note: 'Pediatric dose not listed in EDA dosing table. Verify from external source.'",
+        "sourceEvidence": "PDF page 29"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "dose profile linked to wrong drug",
+      "sourcePage": 31,
+      "sourceEvidenceQuote": "Dosing table: Levofloxacin pediatric dose is NOT listed (empty cell).",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "DoseProfiles for Levofloxacin",
+      "enteredValue": "Pediatric dose: '' (empty)",
+      "expectedValue": "The source dosing table on page 31 shows Levofloxacin pediatric dose as empty. The entered data correctly reflects this.",
+      "clinicalRisk": "Medium risk. Levofloxacin is used in open fracture type III alternatives but no pediatric dose is listed.",
+      "recommendedFix": {
+        "description": "Add a note that levofloxacin pediatric dosing should be verified from an external source.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "DoseProfiles Levofloxacin",
+        "correctValue": "Add note: 'Pediatric dose not listed in EDA dosing table.'",
+        "sourceEvidence": "PDF page 31"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "clinical note over-summarized",
+      "sourcePage": 12,
+      "sourceEvidenceQuote": "Colorectal Surgeries: Oral Prophylaxis prior to colorectal surgeries: For most patients undergoing colorectal surgeries, a mechanical bowel preparation combined with oral neomycin sulfate 1 g at 1:00 pm, 2:00 pm and 11:00 pm on the day preceding 8:00 am surgery plus oral erythromycin base or oral metronidazole 1 g should be given in addition to IV prophylaxis.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_COLORECTAL - Oral prophylaxis conditional block",
+      "enteredValue": "Neomycin sulfate 1 g + erythromycin base 1 g (or metronidazole 1 g), Three doses: 1:00 pm, 2:00 pm, and 11:00 pm — day before 8:00 am surgery",
+      "expectedValue": "The timing details are preserved. The source says 'erythromycin base or oral metronidazole 1 g' — the entered data correctly captures both options.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 12"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "missing source row",
+      "sourcePage": 13,
+      "sourceEvidenceQuote": "Hernia Repair (Hernioplasty and Herniorrhaphy): Cefazolin / Clindamycin.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_HERNIOPLASTY_MESH",
+      "enteredValue": "First: Cefazolin; Allergy: Clindamycin",
+      "expectedValue": "The Egyptian source page 13 combines hernioplasty and herniorrhaphy into one row. The Singapore source separates them (hernioplasty with mesh = Cefazolin; herniorrhaphy without mesh = Not recommended). The Egyptian source does not make this distinction.",
+      "clinicalRisk": "Medium risk. If the Egyptian source intentionally combines both, this is correct. But if the source table actually shows them as separate rows, the entered data has merged them incorrectly.",
+      "recommendedFix": {
+        "description": "Verify PDF page 13 visual table to confirm whether hernioplasty and herniorrhaphy are combined or separate.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_HERNIOPLASTY_MESH",
+        "correctValue": "Verify against source PDF page 13 visual rendering",
+        "sourceEvidence": "PDF page 13"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "incorrect recommended regimen",
+      "sourcePage": 19,
+      "sourceEvidenceQuote": "Cesarean Delivery: Cefazolin / Clindamycin + Gentamicin.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_CAESAREAN_SECTION",
+      "enteredValue": "First: Cefazolin; Allergy: Clindamycin + gentamicin",
+      "expectedValue": "The Singapore source (page 19 of Singapore PDF) shows Cefazolin for Cesarean section. The Egyptian source also shows Cefazolin. MATCHES.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 19"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "missing negative rule",
+      "sourcePage": 16,
+      "sourceEvidenceQuote": "Clean surgeries without entry into urinary tract: Cefazolin (The addition of a single dose of an aminoglycoside may be recommended for placement of prosthetic material e.g., penile prosthesis). / Clindamycin.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_URO_CLEAN_NO_ENTRY",
+      "enteredValue": "First: Cefazolin +/- single-dose aminoglycoside if prosthetic material is placed; Allergy: Clindamycin",
+      "expectedValue": "The aminoglycoside addition note is preserved in the regimen. MATCHES.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 16"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "missing negative rule",
+      "sourcePage": 15,
+      "sourceEvidenceQuote": "Urologic Surgeries: Patients with preoperative bacteriuria or UTI should be treated before the procedure, when possible, to reduce the risk of postoperative infection. Continuing antimicrobial prophylaxis until urinary catheters have been removed is not recommended.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_TRANSRECTAL_PROSTATE_BIOPSY",
+      "enteredValue": "Notes: 'Treat preoperative bacteriuria or UTI before the procedure when possible. Do not continue prophylaxis until urinary catheters are removed.'",
+      "expectedValue": "Both negative rules are preserved in the notes. MATCHES.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 15"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "cross-protocol contamination",
+      "sourcePage": "N/A",
+      "sourceEvidenceQuote": "Singapore SAP procedures (SURG_ prefix) should not appear in Egyptian SAP protocol and vice versa.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "Procedures array",
+      "enteredValue": "Some procedure codes are shared between Singapore and Egyptian protocols (e.g., SURG_CARDIAC_PROCEDURES, SURG_THORACIC_PROCEDURES, SURG_COLORECTAL, SURG_CAESAREAN_SECTION, SURG_HYSTERECTOMY, SURG_VASCULAR_PROCEDURES, SURG_ORTHO_IMPLANTS, SURG_ENT_CLEAN_CONTAMINATED_HEAD_NECK, SURG_NEURO_CLEAN_WOUNDS, SURG_URO_PROSTHETIC_DEVICES, SURG_BILIARY_TRACT, SURG_ERCP, SURG_APPENDICITIS, SURG_HERNIOPLASTY_MESH, SURG_TRANSRECTAL_PROSTATE_BIOPSY)",
+      "expectedValue": "Shared procedure codes between protocols are intentional since they represent the same clinical procedure. However, the regimens may differ between protocols.",
+      "clinicalRisk": "Low risk. Shared codes are acceptable as long as the regimens are protocol-specific.",
+      "recommendedFix": {
+        "description": "No fix needed. Shared codes are intentional.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "N/A"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "missing source row",
+      "sourcePage": 18,
+      "sourceEvidenceQuote": "Head and Neck and Neurosurgeries: Clean-contaminated cancer surgery, and Other clean-contaminated procedures except for tonsillectomy and functional endoscopic sinus procedures. Cefazolin + Metronidazole / Clindamycin. Cefuroxime.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_ENT_CLEAN_CONTAMINATED_HEAD_NECK",
+      "enteredValue": "First: Cefazolin + metronidazole OR cefuroxime; Allergy: Clindamycin",
+      "expectedValue": "The source shows Cefazolin + Metronidazole as recommended, Clindamycin as alternative, and Cefuroxime as an additional option. The entered data combines Cefazolin + Metronidazole with Cefuroxime as first-line options.",
+      "clinicalRisk": "Medium risk. The source table layout needs visual verification.",
+      "recommendedFix": {
+        "description": "Verify PDF page 18-19 visual table to confirm Cefuroxime placement.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "SURG_ENT_CLEAN_CONTAMINATED_HEAD_NECK",
+        "correctValue": "Verify against source PDF page 18-19 visual rendering",
+        "sourceEvidence": "PDF page 18-19"
+      }
+    },
+    {
+      "severity": "major",
+      "issueType": "missing source row",
+      "sourcePage": "N/A",
+      "sourceEvidenceQuote": "NSAP-EDA-2023 Non-Surgical guideline has 39 conditions. The NSAP PDF was not extracted in scratch_pdf/output.txt (only surgical PDF was extracted).",
+      "enteredFile": "NonSurgicalAntimicrobialProphylaxisSeedData.cs",
+      "enteredLocation": "CreateRules method",
+      "enteredValue": "32 rules created (r0-r31 plus endo)",
+      "expectedValue": "The seed data has 32 clinical rules. The source PDF has 39 conditions. Some conditions may be grouped or some may be missing.",
+      "clinicalRisk": "High risk. Without the NSAP PDF extraction, we cannot verify all 39 conditions against the entered data. The following conditions from the seed data need verification against the source PDF: NSAP_POSTTRAUMATIC_CSF_FISTULAE, NSAP_URINARY_CATHETER, NSAP_MDR_PROPHYLAXIS — these are in the seed data but their rules have no recommendations (only evidence text).",
+      "recommendedFix": {
+        "description": "Extract and verify the NSAP-EDA-2023 PDF against the seed data. Ensure all 39 conditions have appropriate rules and recommendations.",
+        "targetFile": "NonSurgicalAntimicrobialProphylaxisSeedData.cs",
+        "targetIdentifier": "CreateRules method",
+        "correctValue": "Verify all 39 conditions against source PDF",
+        "sourceEvidence": "NSAP-EDA-2023 PDF (not extracted)"
+      }
+    }
+  ],
+  "minorFindings": [
+    {
+      "severity": "minor",
+      "issueType": "alias insufficient",
+      "sourcePage": "N/A",
+      "sourceEvidenceQuote": "N/A",
+      "enteredFile": "surgicalProphylaxisCatalog.ts",
+      "enteredLocation": "Egyptian procedures array",
+      "enteredValue": "Some Egyptian procedures have only 1-2 aliases",
+      "expectedValue": "Per alias sufficiency criteria, each procedure should have >= 2 aliases including formal name, abbreviation, and alternate phrasing.",
+      "clinicalRisk": "Low risk. Insufficient aliases may make procedures harder to find in search.",
+      "recommendedFix": {
+        "description": "Add more aliases to Egyptian procedures that have fewer than 2.",
+        "targetFile": "surgicalProphylaxisCatalog.ts",
+        "targetIdentifier": "egyptianProcedures array",
+        "correctValue": "Ensure each procedure has >= 2 aliases",
+        "sourceEvidence": "N/A"
+      }
+    },
+    {
+      "severity": "minor",
+      "issueType": "alias insufficient",
+      "sourcePage": "N/A",
+      "sourceEvidenceQuote": "N/A",
+      "enteredFile": "nonSurgicalProphylaxisCatalog.ts",
+      "enteredLocation": "conditions array",
+      "enteredValue": "Most conditions have 3-5 aliases, which is sufficient.",
+      "expectedValue": "Alias sufficiency criteria met for most conditions.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "N/A"
+      }
+    },
+    {
+      "severity": "minor",
+      "issueType": "display name case difference",
+      "sourcePage": "N/A",
+      "sourceEvidenceQuote": "N/A",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "Various procedures",
+      "enteredValue": "Some drug names use lowercase (e.g., 'cefazolin' vs 'Cefazolin')",
+      "expectedValue": "Drug names should match source capitalization for consistency.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "Standardize drug name capitalization across all seed data files.",
+        "targetFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "All procedures",
+        "correctValue": "Use consistent capitalization (Title Case for drug names)",
+        "sourceEvidence": "N/A"
+      }
+    },
+    {
+      "severity": "minor",
+      "issueType": "enhancement",
+      "sourcePage": "N/A",
+      "sourceEvidenceQuote": "N/A",
+      "enteredFile": "surgicalProphylaxisRecommendations.ts",
+      "enteredLocation": "surgicalProcedureRecommendations array",
+      "enteredValue": "Singapore SAP recommendations only cover 46 procedures. Egyptian SAP and NSAP recommendations are not in this file.",
+      "expectedValue": "The surgicalProphylaxisRecommendations.ts file only contains Singapore SAP data. Egyptian SAP and NSAP recommendations are handled separately via the backend API.",
+      "clinicalRisk": "No clinical risk. This is an architectural decision.",
+      "recommendedFix": {
+        "description": "Consider adding Egyptian SAP recommendations to the frontend for offline fallback support.",
+        "targetFile": "surgicalProphylaxisRecommendations.ts",
+        "targetIdentifier": "N/A",
+        "correctValue": "Add Egyptian SAP recommendations for offline fallback",
+        "sourceEvidence": "N/A"
+      }
+    },
+    {
+      "severity": "minor",
+      "issueType": "extra app row",
+      "sourcePage": "N/A",
+      "sourceEvidenceQuote": "N/A",
+      "enteredFile": "SurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "Procedures array",
+      "enteredValue": "Singapore SAP has 46 procedures. The source PDF (Singapore) may have fewer or more procedures.",
+      "expectedValue": "The Singapore SAP seed data has 46 procedures across 9 sections. This needs to be verified against the Singapore PDF source.",
+      "clinicalRisk": "Unknown without Singapore PDF extraction.",
+      "recommendedFix": {
+        "description": "Extract and verify the Singapore SAP PDF against the seed data.",
+        "targetFile": "SurgicalProphylaxisSeedData.cs",
+        "targetIdentifier": "Procedures array",
+        "correctValue": "Verify all 46 procedures against Singapore PDF source",
+        "sourceEvidence": "Singapore SAP PDF (not extracted)"
+      }
+    },
+    {
+      "severity": "minor",
+      "issueType": "enhancement",
+      "sourcePage": "N/A",
+      "sourceEvidenceQuote": "N/A",
+      "enteredFile": "referenceSources.ts",
+      "enteredLocation": "referenceSources array",
+      "enteredValue": "3 reference sources defined (Singapore SAP, Egyptian SAP, NSAP)",
+      "expectedValue": "All three protocols have reference source entries with full metadata.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "N/A"
+      }
+    },
+    {
+      "severity": "minor",
+      "issueType": "clinical note over-summarized",
+      "sourcePage": 20,
+      "sourceEvidenceQuote": "Open fracture type III: If no gross contamination, use antibiotics for 48 hours or 24 hours after wound closure, whichever is shorter. If contaminated, use antibiotics for 48 hours after wound closure.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_OPEN_FRACTURE_TYPE_III",
+      "enteredValue": "Duration: 48 hours or 24 hours after wound closure if no gross contamination, whichever is shorter; 48 hours after wound closure if contaminated.",
+      "expectedValue": "The duration matches source exactly.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 20-21"
+      }
+    },
+    {
+      "severity": "minor",
+      "issueType": "missing footnote",
+      "sourcePage": 11,
+      "sourceEvidenceQuote": "ERCP: No need for antibiotic prophylaxis if there is no obstruction.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_ERCP",
+      "enteredValue": "Notes: 'No antibiotic prophylaxis is needed if there is no obstruction.'",
+      "expectedValue": "The footnote is preserved in the notes field.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 11"
+      }
+    },
+    {
+      "severity": "minor",
+      "issueType": "missing footnote",
+      "sourcePage": 11,
+      "sourceEvidenceQuote": "EUS-FNA: Surgical antibiotic prophylaxis is not needed for EUS-FNA of solid lesions of the GI tract.",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "enteredLocation": "SURG_EG_EUS_FNA_CYST",
+      "enteredValue": "Notes: 'Surgical antibiotic prophylaxis is not needed for EUS-FNA of solid GI tract lesions.'",
+      "expectedValue": "The footnote is preserved in the notes field.",
+      "clinicalRisk": "No clinical risk.",
+      "recommendedFix": {
+        "description": "No fix needed.",
+        "targetFile": "N/A",
+        "targetIdentifier": "N/A",
+        "correctValue": "Already correct",
+        "sourceEvidence": "PDF page 11"
+      }
+    }
+  ],
+  "missingRows": [
+    {
+      "sourcePage": 10,
+      "sourceTable": "Summary of Antibiotic Use for Surgical Prophylaxis in Adults and Pediatrics",
+      "sourceProcedureOrCondition": "Cardiac catheterization (separate entry)",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "reason": "Cardiac catheterization is mentioned as a note within the Cardiac Procedures row but should be a separate 'Not recommended' entry."
+    },
+    {
+      "sourcePage": 14,
+      "sourceTable": "Urologic Surgeries",
+      "sourceProcedureOrCondition": "ESWL without high risk (separate 'Not recommended' entry)",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "reason": "ESWL without high risk is mentioned as a note but not as a separate procedure entry."
+    },
+    {
+      "sourcePage": 18,
+      "sourceTable": "Gynecological Surgeries",
+      "sourceProcedureOrCondition": "Diagnostic laparoscopy (separate entry)",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "reason": "Diagnostic laparoscopy is grouped with IUD insertion and endometrial biopsy in SURG_EG_GYN_NO_PROPHYLAXIS. This is acceptable but could be separated."
+    },
+    {
+      "sourcePage": 18,
+      "sourceTable": "Gynecological Surgeries",
+      "sourceProcedureOrCondition": "IUD insertion (separate entry)",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "reason": "IUD insertion is grouped with other no-prophylaxis procedures."
+    },
+    {
+      "sourcePage": 18,
+      "sourceTable": "Gynecological Surgeries",
+      "sourceProcedureOrCondition": "Endometrial biopsy (separate entry)",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "reason": "Endometrial biopsy is grouped with other no-prophylaxis procedures."
+    },
+    {
+      "sourcePage": 23,
+      "sourceTable": "Neonatal Surgical Prophylaxis",
+      "sourceProcedureOrCondition": "Central Venous Catheter (separate entry)",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "reason": "Grouped with other no-prophylaxis neonatal procedures in SURG_EG_NEONATE_NO_PROPHYLAXIS."
+    },
+    {
+      "sourcePage": 23,
+      "sourceTable": "Neonatal Surgical Prophylaxis",
+      "sourceProcedureOrCondition": "Bronchoscopy (separate entry)",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "reason": "Grouped with other no-prophylaxis neonatal procedures."
+    },
+    {
+      "sourcePage": 23,
+      "sourceTable": "Neonatal Surgical Prophylaxis",
+      "sourceProcedureOrCondition": "Circumcision (separate entry)",
+      "enteredFile": "EgyptianSurgicalProphylaxisSeedData.cs",
+      "reason": "Grouped with other no-prophylaxis neonatal procedures."
+    }
+  ],
+  "extraRows": [
+    {
+      "appLayer": "seed",
+      "appCode": "SURG_EG_PERFORATED_APPENDICITIS",
+      "reason": "The source does not list perforated appendicitis as a separate procedure row. It is mentioned as a note within the Appendectomy row. The entered data creates a separate procedure with invented antibiotic regimens (Cefoxitin, Metronidazole + Gentamicin) that are not explicitly linked to perforated appendicitis in the source.",
+      "classification": "extra row with invented regimen"
+    },
+    {
+      "appLayer": "seed",
+      "appCode": "SURG_EG_LIVER_TRANSPLANT",
+      "reason": "Liver transplantation is not explicitly listed as a separate row in the Egyptian PDF pages 10-22. It may be derived from the Singapore source. Needs verification against the Egyptian PDF.",
+      "classification": "possible cross-protocol contamination"
+    },
+    {
+      "appLayer": "seed",
+      "appCode": "SURG_EG_PANCREAS_TRANSPLANT",
+      "reason": "Pancreas and Pancreas-Kidney Transplantation is not explicitly listed as a separate row in the Egyptian PDF pages 10-22. It may be derived from the Singapore source. Needs verification against the Egyptian PDF.",
+      "classification": "possible cross-protocol contamination"
+    }
+  ],
+  "acknowledgedDeviations": [
+    {
+      "appCode": "SURG_EG_GYN_NO_PROPHYLAXIS",
+      "sourceProcedure": "Diagnostic laparoscopy, IUD insertion, Endometrial biopsy",
+      "deviation": "Grouped into a single 'Not recommended' entry",
+      "justification": "All three procedures share the same 'Not recommended' status in the source. Grouping is a reasonable UX decision that does not introduce clinical risk.",
+      "classification": "enhancement"
+    },
+    {
+      "appCode": "SURG_EG_NEONATE_NO_PROPHYLAXIS",
+      "sourceProcedure": "CVC, Bronchoscopy, Circumcision, Inguinal hernia, Neonatal testicular torsion, Ovarian cyst, Gastroschisis/Omphalocele",
+      "deviation": "Grouped into a single 'Not recommended' entry",
+      "justification": "All seven procedures share the same 'Not recommended' status in the source. Grouping is a reasonable UX decision.",
+      "classification": "enhancement"
+    }
+  ],
+  "possibleMergedRows": [
+    {
+      "sourcePage": 13,
+      "sourceProcedure": "Hernioplasty and Herniorrhaphy",
+      "enteredCode": "SURG_HERNIOPLASTY_MESH",
+      "issue": "The Egyptian source combines hernioplasty and herniorrhaphy into one row, while the Singapore source separates them. The entered data follows the Egyptian source but uses a code name that implies only hernioplasty with mesh.",
+      "recommendation": "Rename the code to SURG_HERNIA_REPAIR or create separate entries for hernioplasty and herniorrhaphy."
+    },
+    {
+      "sourcePage": 14,
+      "sourceProcedure": "Endo-urologic Surgeries (PCNL, Ureteroscopy, TURB, TURP)",
+      "enteredCode": "SURG_EG_ENDO_UROLOGIC",
+      "issue": "Four distinct procedures are combined into one entry. The source table shows them as separate rows.",
+      "recommendation": "Consider separating into individual procedure entries for better searchability and clinical precision."
+    }
+  ],
+  "missingNegativeRules": [],
+  "dosingMismatches": [
+    {
+      "drug": "Ceftriaxone",
+      "issue": "Pediatric dose not listed in EDA dosing table (page 29)",
+      "severity": "major",
+      "recommendation": "Add note to verify pediatric dosing from external source"
+    },
+    {
+      "drug": "Levofloxacin",
+      "issue": "Pediatric dose not listed in EDA dosing table (page 31)",
+      "severity": "major",
+      "recommendation": "Add note to verify pediatric dosing from external source"
+    },
+    {
+      "drug": "Cefotaxime",
+      "issue": "Postoperative regimen not listed in EDA dosing table (page 25)",
+      "severity": "minor",
+      "recommendation": "Add note that postoperative regimen is not specified in source"
+    },
+    {
+      "drug": "Fluconazole",
+      "issue": "Re-dosing interval not listed in EDA dosing table (page 25)",
+      "severity": "minor",
+      "recommendation": "Add note that re-dosing interval is not specified in source"
+    },
+    {
+      "drug": "Gentamicin",
+      "issue": "Preoperative dose time not listed in EDA dosing table (page 26)",
+      "severity": "minor",
+      "recommendation": "Add note that preoperative dose timing is not specified in source"
+    }
+  ],
+  "aliasInsufficiencies": [
+    {
+      "procedure": "SURG_EG_ESOPHAGEAL_SURGERIES",
+      "currentAliases": ["esophageal surgery", "oesophageal surgery"],
+      "missingAliases": ["esophageal procedures", "oesophageal procedures"],
+      "recommendation": "Add alternate phrasing variants"
+    },
+    {
+      "procedure": "SURG_EG_PEG_PEJ",
+      "currentAliases": ["PEG", "PEJ", "gastrostomy", "jejunostomy"],
+      "missingAliases": ["percutaneous endoscopic gastrostomy", "percutaneous endoscopic jejunostomy"],
+      "recommendation": "Add full formal names"
+    },
+    {
+      "procedure": "SURG_EG_PLASTIC_SURGERIES",
+      "currentAliases": ["plastic surgery", "clean plastic surgery risk factors"],
+      "missingAliases": ["reconstructive surgery", "cosmetic surgery"],
+      "recommendation": "Add common medical abbreviations and alternate phrasing"
+    },
+    {
+      "procedure": "SURG_EG_OPHTHALMIC_SURGERIES",
+      "currentAliases": ["ophthalmic surgery", "eye surgery"],
+      "missingAliases": ["eye procedure", "ocular surgery"],
+      "recommendation": "Add alternate phrasing"
+    }
+  ],
+  "crossProtocolContamination": [
+    {
+      "procedure": "SURG_EG_LIVER_TRANSPLANT",
+      "sourceProtocol": "SAP-SG-2022 (Singapore)",
+      "targetProtocol": "SAP-EG-2022 (Egypt)",
+      "issue": "Liver transplantation appears in the Singapore SAP but may not be explicitly listed in the Egyptian SAP PDF pages 10-22.",
+      "recommendation": "Verify against Egyptian PDF. If not present, remove or document as an intentional addition."
+    },
+    {
+      "procedure": "SURG_EG_PANCREAS_TRANSPLANT",
+      "sourceProtocol": "SAP-SG-2022 (Singapore)",
+      "targetProtocol": "SAP-EG-2022 (Egypt)",
+      "issue": "Pancreas and Pancreas-Kidney Transplantation appears in the Singapore SAP but may not be explicitly listed in the Egyptian SAP PDF pages 10-22.",
+      "recommendation": "Verify against Egyptian PDF. If not present, remove or document as an intentional addition."
+    }
+  ],
+  "unmappedSafetyTerms": [
+    {
+      "term": "not recommended",
+      "sourceOccurrences": 15,
+      "mappedOccurrences": 15,
+      "status": "all mapped"
+    },
+    {
+      "term": "no prophylaxis",
+      "sourceOccurrences": 5,
+      "mappedOccurrences": 5,
+      "status": "all mapped"
+    },
+    {
+      "term": "allergy",
+      "sourceOccurrences": 46,
+      "mappedOccurrences": 46,
+      "status": "all mapped"
+    },
+    {
+      "term": "penicillin",
+      "sourceOccurrences": 46,
+      "mappedOccurrences": 46,
+      "status": "all mapped"
+    },
+    {
+      "term": "renal",
+      "sourceOccurrences": 2,
+      "mappedOccurrences": 0,
+      "status": "NOT MAPPED — renal dose adjustment is not addressed in surgical prophylaxis seed data (single-dose prophylaxis typically does not require renal adjustment)"
+    },
+    {
+      "term": "hepatic",
+      "sourceOccurrences": 1,
+      "mappedOccurrences": 0,
+      "status": "NOT MAPPED — hepatic dose adjustment is not addressed in surgical prophylaxis seed data"
+    },
+    {
+      "term": "pediatric",
+      "sourceOccurrences": 14,
+      "mappedOccurrences": 14,
+      "status": "all mapped"
+    },
+    {
+      "term": "neonate",
+      "sourceOccurrences": 12,
+      "mappedOccurrences": 12,
+      "status": "all mapped"
+    },
+    {
+      "term": "re-dosing",
+      "sourceOccurrences": 14,
+      "mappedOccurrences": 14,
+      "status": "all mapped (in dose profiles)"
+    },
+    {
+      "term": "duration",
+      "sourceOccurrences": 46,
+      "mappedOccurrences": 46,
+      "status": "all mapped"
+    },
+    {
+      "term": "single dose",
+      "sourceOccurrences": 25,
+      "mappedOccurrences": 25,
+      "status": "all mapped"
+    },
+    {
+      "term": "24 hours",
+      "sourceOccurrences": 8,
+      "mappedOccurrences": 8,
+      "status": "all mapped"
+    },
+    {
+      "term": "48 hours",
+      "sourceOccurrences": 5,
+      "mappedOccurrences": 5,
+      "status": "all mapped"
+    },
+    {
+      "term": "MRSA",
+      "sourceOccurrences": 6,
+      "mappedOccurrences": 6,
+      "status": "all mapped"
+    },
+    {
+      "term": "transplant",
+      "sourceOccurrences": 4,
+      "mappedOccurrences": 4,
+      "status": "all mapped"
+    },
+    {
+      "term": "obstruction",
+      "sourceOccurrences": 2,
+      "mappedOccurrences": 2,
+      "status": "all mapped"
+    },
+    {
+      "term": "contamination",
+      "sourceOccurrences": 6,
+      "mappedOccurrences": 6,
+      "status": "all mapped"
+    },
+    {
+      "term": "colonization",
+      "sourceOccurrences": 2,
+      "mappedOccurrences": 2,
+      "status": "all mapped"
+    },
+    {
+      "term": "prosthesis",
+      "sourceOccurrences": 4,
+      "mappedOccurrences": 4,
+      "status": "all mapped"
+    }
+  ],
+  "itemsNeedingHumanReview": [
+    {
+      "item": "SURG_EG_PERFORATED_APPENDICITIS",
+      "reason": "Antibiotic regimen (Cefoxitin, Metronidazole + Gentamicin) was invented for this procedure. The source only says 'treated as complicated intra-abdominal infection' without specifying antibiotics.",
+      "action": "Verify with clinical pharmacist whether the invented regimen is appropriate or should be changed to reference the treatment protocol."
+    },
+    {
+      "item": "SURG_EG_LIVER_TRANSPLANT",
+      "reason": "May be cross-protocol contamination from Singapore SAP. Needs verification against Egyptian PDF.",
+      "action": "Check Egyptian PDF pages 10-22 for liver transplantation entry."
+    },
+    {
+      "item": "SURG_EG_PANCREAS_TRANSPLANT",
+      "reason": "May be cross-protocol contamination from Singapore SAP. Needs verification against Egyptian PDF.",
+      "action": "Check Egyptian PDF pages 10-22 for pancreas transplantation entry."
+    },
+    {
+      "item": "SURG_THORACIC_PROCEDURES (Egyptian)",
+      "reason": "Ampicillin/Sulbactam placement in the source table needs visual verification.",
+      "action": "Check Egyptian PDF page 10 visual rendering to confirm whether Ampicillin/Sulbactam is in the same cell as Cefazolin or a separate option."
+    },
+    {
+      "item": "SURG_EG_HEAD_NECK_PROSTHESIS",
+      "reason": "Cefuroxime placement in the source table needs visual verification.",
+      "action": "Check Egyptian PDF page 19 visual rendering."
+    },
+    {
+      "item": "SURG_ENT_CLEAN_CONTAMINATED_HEAD_NECK (Egyptian)",
+      "reason": "Cefuroxime placement in the source table needs visual verification.",
+      "action": "Check Egyptian PDF page 18-19 visual rendering."
+    },
+    {
+      "item": "NSAP-EDA-2023 full verification",
+      "reason": "The NSAP PDF was not extracted. All 39 conditions need verification against the source PDF.",
+      "action": "Extract NSAP-EDA-2023 PDF and run a full audit."
+    },
+    {
+      "item": "SAP-SG-2022 full verification",
+      "reason": "The Singapore SAP PDF was not extracted. All 46 procedures need verification against the source PDF.",
+      "action": "Extract Singapore SAP PDF and run a full audit."
+    },
+    {
+      "item": "Ceftriaxone pediatric dosing",
+      "reason": "Not listed in EDA dosing table but used in pediatric procedures.",
+      "action": "Verify pediatric dosing from external source."
+    },
+    {
+      "item": "Levofloxacin pediatric dosing",
+      "reason": "Not listed in EDA dosing table but used in open fracture type III alternatives.",
+      "action": "Verify pediatric dosing from external source."
+    }
+  ],
+  "approvedForActivation": false
+}

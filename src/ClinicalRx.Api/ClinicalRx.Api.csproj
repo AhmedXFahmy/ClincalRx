@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClinicalRx.Application\ClinicalRx.Application.csproj" />
+    <ProjectReference Include="..\ClinicalRx.Infrastructure\ClinicalRx.Infrastructure.csproj" />
+    <ProjectReference Include="..\ClinicalRx.Domain\ClinicalRx.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="data\drugs\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

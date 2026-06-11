@@ -1,0 +1,75 @@
+{
+  "protocolCode": "CAP-LOCAL-2026",
+  "protocolVersion": "1.0",
+  "diagnosisCode": "CAP",
+  "rules": [
+    {
+      "ruleName": "Outpatient CAP without penicillin allergy",
+      "ruleType": "ClinicalSelection",
+      "conditions": [
+        { "field": "diagnosisCode", "operator": "eq", "value": "CAP" },
+        { "field": "careSetting", "operator": "eq", "value": "outpatient" },
+        { "field": "allergies", "operator": "not_contains", "value": "penicillin" }
+      ],
+      "recommendation": {
+        "drug": "Amoxicillin",
+        "drugClass": "beta-lactam",
+        "dose": "1 g",
+        "frequency": "TID",
+        "duration": "5 days",
+        "route": "PO",
+        "therapyLine": "FirstLine"
+      },
+      "source": {
+        "sectionTitle": "Outpatient Treatment",
+        "evidenceText": "For outpatient CAP without contraindications, use amoxicillin."
+      },
+      "aiConfidence": 0.91,
+      "status": "Draft"
+    },
+    {
+      "ruleName": "Outpatient CAP with penicillin allergy",
+      "ruleType": "ClinicalSelection",
+      "conditions": [
+        { "field": "diagnosisCode", "operator": "eq", "value": "CAP" },
+        { "field": "careSetting", "operator": "eq", "value": "outpatient" },
+        { "field": "allergies", "operator": "contains", "value": "penicillin" }
+      ],
+      "recommendation": {
+        "drug": "Levofloxacin",
+        "drugClass": "fluoroquinolone",
+        "dose": "750 mg",
+        "frequency": "daily",
+        "duration": "5 days",
+        "route": "PO",
+        "therapyLine": "Alternative"
+      },
+      "source": {
+        "sectionTitle": "Outpatient Treatment",
+        "evidenceText": "Use an alternative regimen when beta-lactams are not suitable."
+      },
+      "aiConfidence": 0.88,
+      "status": "Draft"
+    }
+  ],
+  "doseAdjustments": [
+    {
+      "drug": "Levofloxacin",
+      "renalFunction": { "crClMin": 20, "crClMax": 49 },
+      "adjustedDose": "750 mg",
+      "frequency": "Q48H",
+      "sourceSection": "Renal Dose Adjustment",
+      "notes": "Example renal dose adjustment."
+    }
+  ],
+  "safetyRules": [
+    {
+      "checkType": "Pregnancy",
+      "trigger": "pregnancyStatus=pregnant",
+      "affectedDrugClass": "fluoroquinolone",
+      "action": "Warning",
+      "message": "Pregnancy is present; verify antibiotic safety before accepting this recommendation.",
+      "messageAr": "يوجد حمل؛ يجب التأكد من أمان المضاد الحيوي قبل اعتماد التوصية."
+    }
+  ]
+}
