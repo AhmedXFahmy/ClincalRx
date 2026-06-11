@@ -16,6 +16,14 @@ interface EvaluationResultViewProps {
   onSwitchGuideline: (id: string) => void;
   switchingGuideline?: boolean;
   onRunAgain?: () => void;
+  treatmentIntent?: string;
+  surgicalPopulation?: 'adultPediatric' | 'neonate' | null;
+  hasRenalImpairment?: boolean;
+  age?: string;
+  ageUnit?: string;
+  weight?: string;
+  gender?: string;
+  scrollable?: boolean;
 }
 
 function isMeaningfulClinicalScore(score: ClinicalScore) {
@@ -27,12 +35,25 @@ export function EvaluationResultView({
   onSwitchGuideline,
   switchingGuideline,
   onRunAgain,
+  treatmentIntent,
+  surgicalPopulation,
+  hasRenalImpairment,
+  age,
+  ageUnit,
+  weight,
+  gender,
+  scrollable = true,
 }: EvaluationResultViewProps) {
   const otherGuidelines = result.availableGuidelines?.filter((g) => !g.isCurrentlySelected) ?? [];
   const visibleClinicalScores = result.clinicalScores.filter(isMeaningfulClinicalScore);
 
+  const Container = scrollable ? ScrollView : View;
+  const containerProps = scrollable
+    ? { showsVerticalScrollIndicator: false, contentContainerStyle: styles.container }
+    : { style: styles.container };
+
   return (
-    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.container}>
+    <Container {...containerProps}>
 
       {/* Result Header */}
       <View style={styles.resultHeader}>
@@ -105,6 +126,12 @@ export function EvaluationResultView({
             }, {} as Record<number, any[]>)
           ).map((group: any[], i: number) => {
             const first = group[0];
+            const isSurgical = treatmentIntent === 'surgicalProphylaxis';
+            const SURGICAL_PROPHYLAXIS_FOOTER_NOTE =
+              'IF patient already receiving antimicrobial\nAND current antimicrobial is appropriate for planned surgical prophylaxis\nTHEN give extra pre-op dose within 60 min before incision';
+            const SURGICAL_PROPHYLAXIS_RENAL_REDOSING_NOTE =
+              '*IF patient has renal insufficiency/failure\nTHEN redosing may not be warranted or should be reassessed';
+
             return (
               <TherapyCard
                 key={i}
@@ -113,6 +140,20 @@ export function EvaluationResultView({
                 therapyLineRationale={first.therapyLineRationale}
                 sourceGuidelineTitle={first.sourceGuideline.title}
                 sourceGuidelineSectionTitle={first.sourceGuideline.sectionTitle}
+                sourceFooterNote={isSurgical ? SURGICAL_PROPHYLAXIS_FOOTER_NOTE : undefined}
+                redosingIntervalOverride={isSurgical && hasRenalImpairment ? SURGICAL_PROPHYLAXIS_RENAL_REDOSING_NOTE : undefined}
+                doseAudience={isSurgical ? surgicalPopulation : null}
+                patientContext={
+                  isSurgical && age && ageUnit && weight && gender
+                    ? {
+                        age,
+                        ageUnit: ageUnit as any,
+                        weight,
+                        gender: gender as any,
+                        surgicalPopulation: surgicalPopulation as any,
+                      }
+                    : undefined
+                }
                 drugs={group}
               />
             );
@@ -128,7 +169,7 @@ export function EvaluationResultView({
           ))}
         </View>
       )}
-    </ScrollView>
+    </Container>
   );
 }
 

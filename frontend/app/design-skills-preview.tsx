@@ -1,10 +1,10 @@
 import { AppShell } from '@/shared/components/AppShell';
-import { EvaluationPanelDesignPreview } from '@/shared/components/evaluation/EvaluationPanelDesignPreview';
+import { EvaluationPanel } from '@/shared/components/evaluation/EvaluationPanel';
 
 export default function DesignSkillsPreviewScreen() {
   return (
     <AppShell>
-      <EvaluationPanelDesignPreview />
+      <EvaluationPanel />
     </AppShell>
   );
 }
