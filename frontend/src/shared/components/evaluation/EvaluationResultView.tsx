@@ -77,7 +77,6 @@ export function EvaluationResultView({
           onSelect={onSwitchGuideline}
           loading={switchingGuideline}
         />
-        {switchingGuideline && <ActivityIndicator size="small" color="#2563EB" />}
       </View>
 
       {/* Clinical Scores */}
@@ -196,7 +195,7 @@ const styles = StyleSheet.create({
   resultSub: { fontSize: 12, color: '#98A2B3', marginTop: 4 },
   rerunBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, borderWidth: 1.5, borderColor: '#BFDBFE', backgroundColor: '#EFF6FF' },
   rerunBtnText: { fontSize: 13, fontWeight: '700', color: '#2563EB' },
-  guidelineRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  guidelineRow: { width: '100%' },
   section: { gap: 10 },
   sectionLabel: { fontSize: 13, fontWeight: '700', color: '#344054', letterSpacing: 0.3 },
   scoresRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },

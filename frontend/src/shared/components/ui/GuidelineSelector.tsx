@@ -1,11 +1,9 @@
 /**
  * GuidelineSelector.tsx
- * Single Responsibility: renders guideline switching dropdown only.
- * Interface Segregation: receives only what it needs (current, options, onSelect).
- * Open/Closed: new guideline types appear automatically from 'options' prop.
+ * Single Responsibility: renders guideline title and alternative selectors as a minimal bullet line.
+ * Interface Segregation: receives current title, options, onSelect callback, and loading state.
  */
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import { Theme } from '@/shared/theme';
 
@@ -22,43 +20,49 @@ interface GuidelineSelectorProps {
   loading?: boolean;
 }
 
-export function GuidelineSelector({ currentTitle, options, onSelect, loading }: GuidelineSelectorProps) {
-  const [open, setOpen] = useState(false);
-
+export function GuidelineSelector({
+  currentTitle,
+  options,
+  onSelect,
+  loading,
+}: GuidelineSelectorProps) {
   return (
-    <View style={styles.wrapper}>
-      <Pressable
-        onPress={() => setOpen((v) => !v)}
-        style={({ pressed }) => [styles.badge, pressed && styles.badgePressed, open && styles.badgeOpen]}
-      >
-        <Feather name="book-open" size={13} color={open ? Theme.colors.forest : Theme.colors.text.main} />
-        <Text style={[styles.badgeText, open && styles.badgeTextOpen]} numberOfLines={1}>
-          {loading ? 'Switching…' : currentTitle}
-        </Text>
-        <Feather name={open ? 'chevron-up' : 'chevron-down'} size={13} color={open ? Theme.colors.forest : Theme.colors.text.muted} />
-      </Pressable>
+    <View style={styles.container}>
+      {/* Active Guideline Bullet Line */}
+      <View style={styles.bulletRow}>
+        <View style={styles.bullet} />
+        <View style={styles.textWrap}>
+          <Text style={styles.activeText}>
+            <Text style={styles.labelText}>Active Protocol: </Text>
+            {currentTitle}
+          </Text>
+        </View>
+        {loading && (
+          <ActivityIndicator size="small" color={Theme.colors.forest} style={styles.loader} />
+        )}
+      </View>
 
-      {open && options.length > 0 && (
-        <View style={styles.dropdown}>
-          <Text style={styles.dropdownLabel}>Switch Guideline</Text>
-          <ScrollView style={{ maxHeight: 220 }} showsVerticalScrollIndicator={false}>
+      {/* Alternative Guidelines as minimal action chips */}
+      {options.length > 0 && (
+        <View style={styles.alternativesBox}>
+          <Text style={styles.alternativesLabel}>Switch to: </Text>
+          <View style={styles.chipsContainer}>
             {options.map((opt) => (
               <Pressable
                 key={opt.id}
-                onPress={() => { onSelect(opt.id); setOpen(false); }}
-                style={({ pressed }) => [styles.option, pressed && styles.optionPressed]}
+                onPress={() => onSelect(opt.id)}
+                style={({ pressed }) => [
+                  styles.linkBtn,
+                  pressed && styles.linkBtnPressed,
+                ]}
               >
-                <View style={styles.optionDot} />
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.optionTitle} numberOfLines={2}>{opt.title}</Text>
-                  {opt.organization ? (
-                    <Text style={styles.optionOrg}>{opt.organization}</Text>
-                  ) : null}
-                </View>
-                <Feather name="arrow-right" size={14} color={Theme.colors.text.light} />
+                <Feather name="refresh-cw" size={10} color={Theme.colors.forest} />
+                <Text style={styles.linkText} numberOfLines={1}>
+                  {opt.title}
+                </Text>
               </Pressable>
             ))}
-          </ScrollView>
+          </View>
         </View>
       )}
     </View>
@@ -66,68 +70,81 @@ export function GuidelineSelector({ currentTitle, options, onSelect, loading }: 
 }
 
 const styles = StyleSheet.create({
-  wrapper: { position: 'relative', zIndex: 20 },
-  badge: {
+  container: {
+    width: '100%',
+    gap: 8,
+  },
+  bulletRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    width: '100%',
+  },
+  bullet: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: Theme.colors.forest,
+    marginTop: 7,
+    marginRight: 8,
+  },
+  textWrap: {
+    flex: 1,
+  },
+  activeText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: Theme.colors.text.main,
+    lineHeight: 20,
+    fontFamily: Theme.fonts.heading,
+  },
+  labelText: {
+    fontWeight: '500',
+    color: Theme.colors.text.secondary,
+    fontFamily: Theme.fonts.main,
+  },
+  loader: {
+    marginLeft: 8,
+    marginTop: 2,
+  },
+  alternativesBox: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
+    paddingLeft: 14,
     gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    backgroundColor: Theme.colors.background,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: Theme.colors.border,
-    alignSelf: 'flex-start',
   },
-  badgeOpen: {
+  alternativesLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Theme.colors.text.muted,
+    fontFamily: Theme.fonts.main,
+  },
+  chipsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    flex: 1,
+  },
+  linkBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     backgroundColor: Theme.colors.forestSoft,
+    borderColor: 'rgba(30, 140, 110, 0.15)',
+    borderWidth: 1,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    maxWidth: 260,
+  },
+  linkBtnPressed: {
+    backgroundColor: Theme.colors.mint,
     borderColor: Theme.colors.forest,
   },
-  badgePressed: { opacity: 0.85 },
-  badgeText: { fontSize: 13, fontWeight: '700', color: Theme.colors.text.main, maxWidth: 220 },
-  badgeTextOpen: { color: Theme.colors.forest },
-  dropdown: {
-    position: 'absolute',
-    top: 42,
-    right: 0,
-    width: 320,
-    backgroundColor: Theme.colors.surface,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Theme.colors.border,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 20,
-    elevation: 10,
-    overflow: 'hidden',
-  },
-  dropdownLabel: {
+  linkText: {
     fontSize: 11,
     fontWeight: '700',
-    color: Theme.colors.text.muted,
-    letterSpacing: 0.8,
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 8,
-    textTransform: 'uppercase',
+    color: Theme.colors.forest,
+    fontFamily: Theme.fonts.main,
   },
-  option: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    gap: 12,
-    borderTopWidth: 1,
-    borderTopColor: Theme.colors.borderLight,
-  },
-  optionPressed: { backgroundColor: Theme.colors.background },
-  optionDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Theme.colors.forest,
-  },
-  optionTitle: { fontSize: 14, fontWeight: '600', color: Theme.colors.text.main },
-  optionOrg: { fontSize: 12, color: Theme.colors.text.muted, marginTop: 2 },
 });
