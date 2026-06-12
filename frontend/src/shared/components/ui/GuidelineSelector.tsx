@@ -76,35 +76,39 @@ const styles = StyleSheet.create({
   },
   bulletRow: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     width: '100%',
+    borderColor: 'rgba(30, 140, 110, 0.25)', // delicate green border
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: 'rgba(30, 140, 110, 0.03)', // extremely light soft green background
   },
   bullet: {
     width: 6,
     height: 6,
     borderRadius: 3,
     backgroundColor: Theme.colors.forest,
-    marginTop: 7,
     marginRight: 8,
   },
   textWrap: {
     flex: 1,
   },
   activeText: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '700',
     color: Theme.colors.text.main,
-    lineHeight: 20,
+    lineHeight: 18,
     fontFamily: Theme.fonts.heading,
   },
   labelText: {
     fontWeight: '500',
-    color: Theme.colors.text.secondary,
+    color: Theme.colors.forest,
     fontFamily: Theme.fonts.main,
   },
   loader: {
     marginLeft: 8,
-    marginTop: 2,
   },
   alternativesBox: {
     flexDirection: 'row',

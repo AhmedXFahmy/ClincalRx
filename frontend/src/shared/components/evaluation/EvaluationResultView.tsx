@@ -59,14 +59,7 @@ export function EvaluationResultView({
       <View style={styles.resultHeader}>
         <View style={styles.resultHeaderLeft}>
           <Text style={styles.resultTitle}>{result.diseaseName}</Text>
-          <Text style={styles.resultSub}>Evaluation ID: {result.evaluationId.slice(0, 8)}</Text>
         </View>
-        {onRunAgain && (
-          <Pressable onPress={onRunAgain} style={styles.rerunBtn}>
-            <Feather name="refresh-cw" size={14} color="#2563EB" />
-            <Text style={styles.rerunBtnText}>New Eval</Text>
-          </Pressable>
-        )}
       </View>
 
       {/* Guideline Selector */}
@@ -192,9 +185,6 @@ const styles = StyleSheet.create({
   resultHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   resultHeaderLeft: { flex: 1 },
   resultTitle: { fontSize: 22, fontWeight: '800', color: '#101828' },
-  resultSub: { fontSize: 12, color: '#98A2B3', marginTop: 4 },
-  rerunBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, borderWidth: 1.5, borderColor: '#BFDBFE', backgroundColor: '#EFF6FF' },
-  rerunBtnText: { fontSize: 13, fontWeight: '700', color: '#2563EB' },
   guidelineRow: { width: '100%' },
   section: { gap: 10 },
   sectionLabel: { fontSize: 13, fontWeight: '700', color: '#344054', letterSpacing: 0.3 },
